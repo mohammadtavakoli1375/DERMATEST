@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود / ثبت‌نام - درماتست</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html#quiz" class="quiz-scroll-btn">کوییز پوست</a>
+                    <a href="index.html">خانه</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            padding: 20px;
+        }
+        
+        .auth-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: var(--neomorphic-shadow);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .auth-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .auth-header p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            padding: 5px;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px 20px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .auth-tab.active {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(219, 39, 119, 0.3);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.1);
+        }
+        
+        .form-group .input-icon {
+            position: relative;
+        }
+        
+        .form-group .input-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+        }
+        
+        .form-group .input-icon input {
+            padding-left: 50px;
+        }
+        
+        .forgot-password {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        
+        .forgot-password a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-password a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .auth-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+        
+        .auth-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(219, 39, 119, 0.3);
+        }
+        
+        .social-login {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .social-login p {
+            color: var(--text-color);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .social-login p::before,
+        .social-login p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: #ddd;
+        }
+        
+        .social-login p::before {
+            left: 0;
+        }
+        
+        .social-login p::after {
+            right: 0;
+        }
+        
+        .social-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .social-btn:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .back-home {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .back-home:hover {
+            color: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 30px;
+                margin: 10px;
+            }
+            
+            .auth-header h1 {
+                font-size: 2rem;
+            }
+            
+            .back-home {
+                top: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+<style>/* hide-fa */ .fa,.fas,.far,.fab,[class^='fa-'],[class*=' fa-']{display:none!important}</style>
+</head>
+<body>
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-right"></i>
+        بازگشت به خانه
+    </a>
+    
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>درماتست</h1>
+                <p>به پلتفرم هوشمند مراقبت از پوست خوش آمدید</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">ورود</div>
+                <div class="auth-tab" data-tab="signup">ثبت‌نام</div>
+            </div>
+            
+            <!-- Login Form -->
+            <form class="auth-form active" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">ایمیل یا شماره موبایل</label>
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="text" id="login-email" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">رمز عبور</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" name="password" required>
+                    </div>
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="#">رمز عبور را فراموش کرده‌اید؟</a>
+                </div>
+                
+                <button type="submit" class="auth-submit">ورود</button>
+            </form>
+            
+            <!-- Signup Form -->
+            <form class="auth-form" id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">نام و نام خانوادگی</label>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signup-name" name="name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-email">ایمیل</label>
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signup-email" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-phone">شماره موبایل</label>
+                    <div class="input-icon">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="signup-phone" name="phone" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-password">رمز عبور</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signup-password" name="password" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-confirm">تکرار رمز عبور</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signup-confirm" name="confirm_password" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="auth-submit">ثبت‌نام</button>
+            </form>
+            
+            <div class="social-login">
+                <p>یا با</p>
+                <div class="social-buttons">
+                    <button class="social-btn">
+                        <i class="fab fa-google"></i>
+                        گوگل
+                    </button>
+                    <button class="social-btn">
+                        <i class="fas fa-mobile-alt"></i>
+                        پیامک
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tab switching
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabName = this.dataset.tab;
+                
+                // Remove active class from all tabs and forms
+                document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding form
+                this.classList.add('active');
+                document.getElementById(tabName + '-form').classList.add('active');
+            });
+        });
+        
+        // Form submissions
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Get users from localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Find user by email or phone
+            const user = users.find(u => (u.email === email || u.phone === email) && u.password === password);
+            
+            if (user) {
+                // Store current user session
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', user.email);
+                
+                alert('ورود موفقیت‌آمیز بود!');
+                
+                // Check for redirect parameter
+                const urlParams = new URLSearchParams(window.location.search);
+                const redirectPage = urlParams.get('redirect');
+                
+                if (redirectPage) {
+                    window.location.href = redirectPage;
+                } else {
+                    // Default redirect based on user role
+                    if (user.role === 'admin') {
+                        window.location.href = 'admin-dashboard.html';
+                    } else {
+                        window.location.href = 'dashboard.html';
+                    }
+                }
+            } else {
+                alert('ایمیل یا رمز عبور اشتباه است');
+            }
+        });
+        
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const phone = document.getElementById('signup-phone').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm').value;
+            
+            if (password !== confirmPassword) {
+                alert('رمز عبور و تکرار آن یکسان نیستند');
+                return;
+            }
+            
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                alert('کاربری با این ایمیل قبلاً ثبت‌نام کرده است');
+                return;
+            }
+            
+            // Create new user with level 0
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                phone: phone,
+                password: password,
+                role: 'customer',
+                level: 0,
+                registrationDate: new Date().toISOString(),
+                orders: [],
+                wishlist: []
+            };
+            
+            // Add user to users array
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Store current user session
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', newUser.email);
+            
+            alert('ثبت‌نام با موفقیت انجام شد! شما به عنوان مشتری سطح 0 ثبت شدید.');
+            
+            // Check for redirect parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const redirectPage = urlParams.get('redirect');
+            
+            if (redirectPage) {
+                window.location.href = redirectPage;
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        });
+        
+        // Social login buttons
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('این قابلیت به زودی اضافه خواهد شد');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقایسه محصولات - درماتست</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html#quiz" class="quiz-scroll-btn">کوییز پوست</a>
+                    <a href="index.html">خانه</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <style>
+        .compare-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .compare-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .compare-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .compare-header p {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        .compare-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .compare-table th,
+        .compare-table td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .compare-table th {
+            background: var(--gradient);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .compare-table th:first-child {
+            text-align: right;
+            background: #f8f9fa;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        
+        .product-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        .product-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .product-brand {
+            color: #6c757d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .stars {
+            color: #ffc107;
+        }
+        
+        .rating-text {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .skin-type-badge {
+            background: rgba(219, 39, 119, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+        
+        .feature-list {
+            text-align: right;
+            padding-right: 20px;
+        }
+        
+        .feature-list li {
+            margin-bottom: 5px;
+            color: #495057;
+        }
+        
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .remove-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .add-to-cart-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+        }
+        
+        .empty-compare {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .empty-compare i {
+            font-size: 4rem;
+            color: #dee2e6;
+            margin-bottom: 20px;
+        }
+        
+        .empty-compare h2 {
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+        
+        .empty-compare p {
+            color: #adb5bd;
+            margin-bottom: 30px;
+        }
+        
+        .compare-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn-clear {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-clear:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .btn-shop {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-shop:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .compare-table {
+                font-size: 0.9rem;
+            }
+            
+            .compare-table th,
+            .compare-table td {
+                padding: 15px 10px;
+            }
+            
+            .product-image {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+            
+            .compare-header h1 {
+                font-size: 2rem;
+            }
+            
+            .compare-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+<style>/* hide-fa */ .fa,.fas,.far,.fab,[class^='fa-'],[class*=' fa-']{display:none!important}</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html">خانه</a>
+                    <a href="#" class="skin-quiz-btn">کوییز پوست</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn active">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="login.html" class="user-btn">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Compare Section -->
+    <section class="compare-section">
+        <div class="container">
+            <div class="compare-header">
+                <h1>مقایسه محصولات</h1>
+                <p>محصولات انتخابی خود را با یکدیگر مقایسه کنید</p>
+            </div>
+            
+            <div id="compareContent">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </div>
+                    <p>مرجع تخصصی مراقبت از پوست با محصولات اصل و مشاوره رایگان</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>دسترسی سریع</h3>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="shop.html">فروشگاه</a></li>
+                        <li><a href="blog.html">بلاگ</a></li>
+                        <li><a href="about.html">درباره‌ما</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>خدمات مشتریان</h3>
+                    <ul>
+                        <li><a href="contact.html">تماس با ما</a></li>
+                        <li><a href="#">راهنمای خرید</a></li>
+                        <li><a href="#">شرایط بازگشت</a></li>
+                        <li><a href="privacy.html">حریم خصوصی</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تماس با ما</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> [شماره تلفن شرکت]</p>
+                        <p><i class="fas fa-envelope"></i> info@dermatest.ir</p>
+                        <p><i class="fas fa-map-marker-alt"></i> [آدرس شرکت]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۳ درماتست. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Get products from localStorage (same as shop.html)
+        const allProducts = JSON.parse(localStorage.getItem('products')) || [];
+        
+        // Get compare items from localStorage
+        let compareItems = JSON.parse(localStorage.getItem('compare')) || [];
+        
+        // Format price function
+        function formatPrice(price) {
+            if (price == null || price === undefined) {
+                return '0';
+            }
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+        
+        // Generate stars function
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            let starsHTML = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                starsHTML += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                starsHTML += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                starsHTML += '<i class="far fa-star"></i>';
+            }
+            
+            return starsHTML;
+        }
+        
+        // Remove from compare
+        function removeFromCompare(productId) {
+            compareItems = compareItems.filter(id => id !== productId);
+            localStorage.setItem('compare', JSON.stringify(compareItems));
+            loadCompareContent();
+        }
+        
+        // Clear all compare items
+        function clearCompare() {
+            compareItems = [];
+            localStorage.setItem('compare', JSON.stringify(compareItems));
+            loadCompareContent();
+        }
+        
+        // Add to cart function
+        function addToCart(productId) {
+            // Add to cart logic here
+            showNotification('محصول به سبد خرید اضافه شد', 'success');
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: white;
+                border-radius: 10px;
+                padding: 15px 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                z-index: 10001;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 300px;
+                animation: slideInRight 0.3s ease-out;
+                border-left: 4px solid ${type === 'success' ? '#28a745' : '#17a2b8'};
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}" style="color: ${type === 'success' ? '#28a745' : '#17a2b8'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: #6c757d; cursor: pointer; margin-left: 10px;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+        
+        // Load compare content
+        function loadCompareContent() {
+            const compareContent = document.getElementById('compareContent');
+            
+            if (compareItems.length === 0) {
+                compareContent.innerHTML = `
+                    <div class="empty-compare">
+                        <i class="fas fa-balance-scale"></i>
+                        <h2>هیچ محصولی برای مقایسه انتخاب نشده</h2>
+                        <p>برای مقایسه محصولات، از صفحه فروشگاه محصولات مورد نظر خود را انتخاب کنید</p>
+                        <a href="shop.html" class="btn-shop">
+                            <i class="fas fa-shopping-bag"></i>
+                            رفتن به فروشگاه
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Get products to compare from localStorage
+            const productsToCompare = allProducts.filter(product => 
+                compareItems.includes(product.id)
+            );
+            
+            if (productsToCompare.length === 0) {
+                compareContent.innerHTML = `
+                    <div class="empty-compare">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h2>محصولات انتخابی یافت نشد</h2>
+                        <p>ممکن است محصولات انتخابی شما حذف شده باشند</p>
+                        <div class="compare-actions">
+                            <button onclick="clearCompare()" class="btn-clear">
+                                <i class="fas fa-trash"></i>
+                                پاک کردن لیست
+                            </button>
+                            <a href="shop.html" class="btn-shop">
+                                <i class="fas fa-shopping-bag"></i>
+                                رفتن به فروشگاه
+                            </a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Create compare table
+            const productHeaders = productsToCompare.map(product => `<th>${product.name}</th>`).join('');
+            const productImages = productsToCompare.map(product => `
+                <td>
+                    <div class="product-image">
+                        ${product.image && product.image !== '🧴' ? 
+                            `<img src="${product.image}" alt="${product.name}" loading="lazy">` : 
+                            product.image || '🧴'
+                        }
+                    </div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-brand">${product.brand}</div>
+                </td>
+            `).join('');
+            const productPrices = productsToCompare.map(product => `
+                <td>
+                    <div class="price">${formatPrice(product.price)} تومان</div>
+                    ${product.originalPrice ? `<div style="color: #6c757d; text-decoration: line-through; font-size: 0.9rem;">${formatPrice(product.originalPrice)} تومان</div>` : ''}
+                </td>
+            `).join('');
+            const productRatings = productsToCompare.map(product => `
+                <td>
+                    <div class="rating">
+                        <div class="stars">${generateStars(product.rating)}</div>
+                    </div>
+                    <div class="rating-text">${product.rating} از 5 (${product.reviews} نظر)</div>
+                </td>
+            `).join('');
+            const productSkinTypes = productsToCompare.map(product => `
+                <td>
+                    <span class="skin-type-badge">${product.skinType}</span>
+                </td>
+            `).join('');
+            const productFeatures = productsToCompare.map(product => `
+                <td>
+                    <ul class="feature-list">
+                        ${product.features ? product.features.map(feature => `<li>${feature}</li>`).join('') : ''}
+                    </ul>
+                </td>
+            `).join('');
+            const productActions = productsToCompare.map(product => `
+                <td>
+                    <button onclick="addToCart(${product.id})" class="add-to-cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        افزودن به سبد
+                    </button>
+                    <button onclick="removeFromCompare(${product.id})" class="remove-btn" style="margin-top: 10px; width: 100%;">
+                        <i class="fas fa-trash"></i>
+                        حذف از مقایسه
+                    </button>
+                </td>
+            `).join('');
+            
+            let tableHTML = `
+                <div class="compare-container">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>مشخصات</th>
+                                ${productHeaders}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>تصویر محصول</strong></td>
+                                ${productImages}
+                            </tr>
+                            <tr>
+                                <td><strong>قیمت</strong></td>
+                                ${productPrices}
+                            </tr>
+                            <tr>
+                                <td><strong>امتیاز</strong></td>
+                                ${productRatings}
+                            </tr>
+                            <tr>
+                                <td><strong>نوع پوست</strong></td>
+                                ${productSkinTypes}
+                            </tr>
+                            <tr>
+                                <td><strong>ویژگی‌ها</strong></td>
+                                ${productFeatures}
+                            </tr>
+                            <tr>
+                                <td><strong>عملیات</strong></td>
+                                ${productActions}
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="compare-actions">
+                    <button onclick="clearCompare()" class="btn-clear">
+                        <i class="fas fa-trash"></i>
+                        پاک کردن همه
+                    </button>
+                    <a href="shop.html" class="btn-shop">
+                        <i class="fas fa-shopping-bag"></i>
+                        ادامه خرید
+                    </a>
+                </div>
+            `;
+            
+            compareContent.innerHTML = tableHTML;
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCompareContent();
+        });
+    </script>
+</body>
+</html>

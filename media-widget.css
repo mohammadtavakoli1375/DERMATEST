@@ -1,0 +1,294 @@
+/* Media Widget Styles */
+.media-widget-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    z-index: 9999;
+    display: none;
+}
+
+.media-widget-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.media-widget-button.show {
+    display: block;
+}
+
+/* Media Selector Modal */
+#media-selector-modal {
+    font-family: 'Vazir', Arial, sans-serif;
+}
+
+#media-selector-modal .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#media-selector-modal .media-item {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f9f9f9;
+}
+
+#media-selector-modal .media-item:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#media-selector-modal .media-item img {
+    max-width: 100%;
+    max-height: 80px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+}
+
+#media-selector-modal .media-item .file-icon {
+    font-size: 3rem;
+    color: #667eea;
+    margin-bottom: 8px;
+}
+
+#media-selector-modal .media-item .file-name {
+    font-size: 0.8rem;
+    color: #333;
+    word-break: break-word;
+}
+
+#media-selector-modal .toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    align-items: center;
+}
+
+#media-selector-modal .toolbar select,
+#media-selector-modal .toolbar input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: 'Vazir', Arial, sans-serif;
+}
+
+#media-selector-modal .toolbar input {
+    flex: 1;
+}
+
+#media-selector-modal .upload-area {
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    background: #fafafa;
+    transition: border-color 0.3s ease;
+}
+
+#media-selector-modal .upload-area:hover {
+    border-color: #667eea;
+}
+
+#media-selector-modal .upload-area.dragover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+#media-selector-modal .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Vazir', Arial, sans-serif;
+    transition: all 0.3s ease;
+}
+
+#media-selector-modal .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#media-selector-modal .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+#media-selector-modal .btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+#media-selector-modal .btn-secondary:hover {
+    background: #5a6268;
+}
+
+/* Editable Elements Highlight */
+.media-editable {
+    outline: 2px dashed #667eea;
+    outline-offset: 2px;
+    position: relative;
+    cursor: pointer;
+}
+
+.media-editable::after {
+    content: '✏️';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #667eea;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .media-widget-button {
+        bottom: 15px;
+        right: 15px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    #media-selector-modal .media-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px;
+    }
+    
+    #media-selector-modal .toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    #media-selector-modal .toolbar input,
+    #media-selector-modal .toolbar select {
+        width: 100%;
+    }
+}
+
+/* Position Selector Styles */
+.position-selector-active {
+    cursor: crosshair !important;
+}
+
+.position-selector-active * {
+    cursor: crosshair !important;
+}
+
+#position-selector-overlay {
+    font-family: 'Vazir', Arial, sans-serif;
+}
+
+/* Draggable Media Styles */
+.draggable-media {
+    user-select: none;
+}
+
+.draggable-media:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.draggable-media .media-controls {
+    transition: all 0.3s ease;
+}
+
+.draggable-media .media-controls button {
+    transition: all 0.2s ease;
+}
+
+.draggable-media .media-controls button:hover {
+    transform: scale(1.1);
+}
+
+/* Insertion Highlights */
+.insertion-highlight {
+    outline: 2px solid #667eea !important;
+    outline-offset: 2px !important;
+    background-color: rgba(102, 126, 234, 0.1) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Animation for notifications */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateX(-50%) translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Vazir', Arial, sans-serif;
+    z-index: 10001;
+    animation: slideInRight 0.3s ease;
+}
+
+.notification.success {
+    background: #28a745;
+}
+
+.notification.error {
+    background: #dc3545;
+}
+
+.notification.info {
+    background: #17a2b8;
+}

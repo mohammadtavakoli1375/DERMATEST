@@ -1,0 +1,16 @@
+Options -MultiViews
+AddType text/css .css
+AddType application/javascript .js
+
+# If this goes under /test/, Apache uses DirectoryIndex automatically
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteBase ./
+# Serve existing files/folders directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# (Optional SPA) Uncomment if you want all 404s to go to index.html
+#RewriteRule ^ index.html [L]

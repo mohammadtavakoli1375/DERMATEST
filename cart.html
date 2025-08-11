@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبد خرید - درماتست</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html#quiz" class="quiz-scroll-btn">کوییز پوست</a>
+                    <a href="index.html">خانه</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <style>
+        .cart-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+            min-height: calc(100vh - 200px);
+        }
+        
+        @media (max-width: 1024px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 40px 15px;
+            }
+            
+            .cart-main {
+                padding: 30px 25px;
+            }
+            
+            .cart-title {
+                font-size: 2rem;
+                gap: 15px;
+            }
+            
+            .cart-item {
+                padding: 25px 20px;
+                gap: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .item-image {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .item-actions {
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cart-container {
+                padding: 30px 10px;
+                gap: 25px;
+            }
+            
+            .cart-main {
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+            
+            .cart-title {
+                font-size: 1.8rem;
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .cart-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .cart-item {
+                padding: 20px 15px;
+                border-radius: 20px;
+            }
+            
+            .item-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .item-name {
+                font-size: 1.1rem;
+            }
+            
+            .discount-section,
+            .cart-summary,
+            .recommended-products {
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+            
+            .checkout-btn {
+                padding: 18px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .cart-container {
+                padding: 20px 5px;
+            }
+            
+            .cart-main {
+                padding: 20px 15px;
+            }
+            
+            .cart-title {
+                font-size: 1.6rem;
+            }
+            
+            .cart-item {
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            .item-image {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .discount-section,
+            .cart-summary,
+            .recommended-products {
+                padding: 20px 15px;
+            }
+            
+            .empty-cart {
+                padding: 40px 20px;
+            }
+            
+            .empty-cart-icon {
+                font-size: 3.5rem;
+            }
+            
+            .empty-cart h2 {
+                font-size: 1.6rem;
+            }
+        }
+        
+        .cart-main {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 45px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 25px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .cart-main:hover {
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.12), 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid rgba(219, 39, 119, 0.1);
+            position: relative;
+        }
+        
+        .cart-header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .cart-title {
+            font-size: 2.4rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(219, 39, 119, 0.1);
+        }
+        
+        .cart-title i {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .cart-count {
+            background: var(--gradient);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(219, 39, 119, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .clear-cart {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .clear-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(220, 53, 69, 0.4);
+            background: linear-gradient(135deg, #c82333 0%, #a71e2a 100%);
+        }
+        
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .cart-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(253, 242, 248, 0.8) 100%);
+            border-radius: 25px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(219, 39, 119, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .cart-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(219, 39, 119, 0.15);
+            border-color: rgba(219, 39, 119, 0.2);
+        }
+        
+        .cart-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 25px 25px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .cart-item:hover::before {
+            opacity: 1;
+        }
+        
+        .item-image {
+            width: 130px;
+            height: 130px;
+            border-radius: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item:hover .item-image {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-brand {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .item-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .item-skin-type {
+            display: inline-block;
+            background: rgba(219, 39, 119, 0.1);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .item-original-price {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 10px;
+        }
+        
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 15px;
+            padding: 5px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .qty-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .qty-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .remove-item {
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .remove-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+        
+        .cart-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        @media (max-width: 1024px) {
+            .cart-sidebar {
+                order: -1;
+            }
+        }
+        
+        .discount-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .discount-section:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+        
+        .discount-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .discount-form {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .discount-input {
+            flex: 1;
+            padding: 15px 18px;
+            border: 2px solid rgba(219, 39, 119, 0.2);
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .discount-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .apply-discount {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(219, 39, 119, 0.3);
+        }
+        
+        .apply-discount:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(219, 39, 119, 0.4);
+        }
+        
+        .cart-summary {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .cart-summary:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .summary-row:last-child {
+            border-bottom: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 10px;
+            padding-top: 20px;
+            border-top: 2px solid var(--primary-color);
+        }
+        
+        .summary-label {
+            color: var(--text-color);
+        }
+        
+        .summary-value {
+            font-weight: 600;
+        }
+        
+        .discount-value {
+            color: #28a745;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 18px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(219, 39, 119, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .checkout-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .checkout-btn:hover::before {
+            left: 100%;
+        }
+        
+        .checkout-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(219, 39, 119, 0.5);
+        }
+        
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 80px 30px;
+            color: #666;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(253, 242, 248, 0.8) 100%);
+            border-radius: 25px;
+            border: 1px solid rgba(219, 39, 119, 0.1);
+        }
+        
+        .empty-cart-icon {
+            font-size: 5rem;
+            color: rgba(219, 39, 119, 0.3);
+            margin-bottom: 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .empty-cart h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        
+        .empty-cart p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .continue-shopping {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(219, 39, 119, 0.3);
+        }
+        
+        .continue-shopping:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(219, 39, 119, 0.4);
+        }
+        
+        .recommended-products {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .recommended-products:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+        
+        .recommended-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .recommended-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .recommended-item {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .recommended-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .recommended-image {
+            width: 80px;
+            height: 80px;
+            background: #ddd;
+            border-radius: 10px;
+            margin: 0 auto 10px;
+        }
+        
+        .recommended-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .recommended-price {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cart-container {
+                padding: 20px 10px;
+            }
+            
+            .cart-main {
+                padding: 25px;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .item-actions {
+                flex-direction: row;
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .cart-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+<style>/* hide-fa */ .fa,.fas,.far,.fab,[class^='fa-'],[class*=' fa-']{display:none!important}</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html">خانه</a>
+                    <a href="#" class="skin-quiz-btn">کوییز پوست</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Cart Content -->
+    <div class="cart-container">
+        <!-- Main Cart -->
+        <div class="cart-main">
+            <div class="cart-header">
+                <h1 class="cart-title">
+                    <i class="fas fa-shopping-cart"></i>
+                    سبد خرید
+                    <span class="cart-count" id="cartCount">0 محصول</span>
+                </h1>
+                <button class="clear-cart" onclick="clearCart()">
+                    <i class="fas fa-trash"></i>
+                    پاک کردن سبد
+                </button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be populated by JavaScript -->
+            </div>
+            
+            <!-- Empty Cart State -->
+            <div class="empty-cart" id="emptyCart" style="display: none;">
+                <div class="empty-cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2>سبد خرید شما خالی است</h2>
+                <p>هنوز محصولی به سبد خرید اضافه نکرده‌اید.<br>برای مشاهده محصولات به فروشگاه بروید.</p>
+                <button class="continue-shopping" onclick="window.location.href='shop.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    ادامه خرید
+                </button>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="cart-sidebar">
+            <!-- Discount Section -->
+            <div class="discount-section">
+                <h3 class="discount-title">
+                    <i class="fas fa-tag"></i>
+                    کد تخفیف
+                </h3>
+                <div class="discount-form">
+                    <input type="text" class="discount-input" placeholder="کد تخفیف را وارد کنید" id="discountCode">
+                    <button class="apply-discount" onclick="applyDiscount()">
+                        اعمال
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <h3 class="summary-title">خلاصه سفارش</h3>
+                
+                <div class="summary-row">
+                    <span class="summary-label">جمع محصولات:</span>
+                    <span class="summary-value" id="subtotal">970,000 تومان</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label">هزینه ارسال:</span>
+                    <span class="summary-value" id="shipping">رایگان</span>
+                </div>
+                
+                <div class="summary-row" id="discountRow" style="display: none;">
+                    <span class="summary-label">تخفیف:</span>
+                    <span class="summary-value discount-value" id="discountAmount">-97,000 تومان</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label">مجموع نهایی:</span>
+                    <span class="summary-value" id="total">970,000 تومان</span>
+                </div>
+                
+                <button class="checkout-btn" onclick="proceedToCheckout()">
+                    <i class="fas fa-credit-card"></i>
+                    ادامه فرآیند خرید
+                </button>
+                
+                <div class="security-badges">
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        پرداخت امن
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-truck"></i>
+                        ارسال سریع
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-undo"></i>
+                        ضمانت بازگشت
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recommended Products -->
+            <div class="recommended-products">
+                <h3 class="recommended-title">پیشنهاد ویژه</h3>
+                <div class="recommended-grid">
+                    <div class="recommended-item" onclick="addRecommendedToCart(1)">
+                        <div class="recommended-image"></div>
+                        <div class="recommended-name">تونر Vichy</div>
+                        <div class="recommended-price">380,000 تومان</div>
+                    </div>
+                    <div class="recommended-item" onclick="addRecommendedToCart(2)">
+                        <div class="recommended-image"></div>
+                        <div class="recommended-name">سرم ویتامین C</div>
+                        <div class="recommended-price">680,000 تومان</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="icon-replacer.js"></script>
+<script src="script.js"></script>
+    <script>
+        // سبد خرید از localStorage بارگذاری می‌شود
+        let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+        
+        let discountApplied = false;
+        let discountPercent = 0;
+        
+        // Render cart items
+        function renderCartItems() {
+            const container = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            
+            if (cartItems.length === 0) {
+                container.style.display = 'none';
+                emptyCart.style.display = 'block';
+                document.querySelector('.cart-sidebar').style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'flex';
+            emptyCart.style.display = 'none';
+            document.querySelector('.cart-sidebar').style.display = 'flex';
+            
+            container.innerHTML = '';
+            
+            cartItems.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                const safeHtml = `
+                    <div class="item-image">
+                        <img src="${item.image}" alt="${sanitizeHTML(item.name)}" loading="lazy">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-brand">${sanitizeHTML(item.brand)}</div>
+                        <h3 class="item-name">${sanitizeHTML(item.name)}</h3>
+                        <div class="item-skin-type">${sanitizeHTML(item.skinType)}</div>
+                        <div class="item-price">
+                            ${formatPrice(item.price)} تومان
+                            ${item.originalPrice ? `<span class="item-original-price">${formatPrice(item.originalPrice)} تومان</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <div class="quantity-control">
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="qty-input" value="${item.quantity}" min="1" onchange="setQuantity(${item.id}, this.value)">
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <button class="remove-item" onclick="removeItem(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                safeSetInnerHTML(cartItem, safeHtml);
+                container.appendChild(cartItem);
+            });
+            
+            updateCartSummary();
+        }
+        
+        // Update quantity
+        function updateQuantity(itemId, change) {
+            const item = cartItems.find(item => item.id === itemId);
+            if (item) {
+                item.quantity = Math.max(1, item.quantity + change);
+                localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                renderCartItems();
+                updateCartCount();
+            }
+        }
+        
+        // Set quantity directly
+        function setQuantity(itemId, quantity) {
+            const item = cartItems.find(item => item.id === itemId);
+            if (item) {
+                item.quantity = Math.max(1, parseInt(quantity) || 1);
+                localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                renderCartItems();
+                updateCartCount();
+            }
+        }
+        
+        // Remove item
+        function removeItem(itemId) {
+            cartItems = cartItems.filter(item => item.id !== itemId);
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+            renderCartItems();
+            updateCartCount();
+            showNotification('محصول از سبد خرید حذف شد', 'info');
+        }
+        
+        // Clear cart
+        function clearCart() {
+            if (confirm('آیا مطمئن هستید که می‌خواهید سبد خرید را خالی کنید؟')) {
+                cartItems = [];
+                localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                renderCartItems();
+                updateCartCount();
+                showNotification('سبد خرید خالی شد', 'info');
+            }
+        }
+        
+        // Update cart summary
+        function updateCartSummary() {
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const discountAmount = discountApplied ? Math.floor(subtotal * discountPercent / 100) : 0;
+            const total = subtotal - discountAmount;
+            
+            document.getElementById('cartCount').textContent = `${cartItems.length} محصول`;
+            document.getElementById('subtotal').textContent = formatPrice(subtotal) + ' تومان';
+            document.getElementById('total').textContent = formatPrice(total) + ' تومان';
+            
+            if (discountApplied) {
+                document.getElementById('discountRow').style.display = 'flex';
+                document.getElementById('discountAmount').textContent = '-' + formatPrice(discountAmount) + ' تومان';
+            } else {
+                document.getElementById('discountRow').style.display = 'none';
+            }
+        }
+        
+        // Apply discount
+        function applyDiscount() {
+            const code = document.getElementById('discountCode').value.trim().toLowerCase();
+            
+            const validCodes = {
+                'welcome10': 10,
+                'save20': 20,
+                'first15': 15
+            };
+            
+            if (validCodes[code]) {
+                discountApplied = true;
+                discountPercent = validCodes[code];
+                updateCartSummary();
+                showNotification(`کد تخفیف ${discountPercent}% اعمال شد`, 'success');
+                document.getElementById('discountCode').value = '';
+            } else {
+                showNotification('کد تخفیف نامعتبر است', 'error');
+            }
+        }
+        
+        // Add recommended product to cart
+        function addRecommendedToCart(productId) {
+            const recommendedProducts = {
+                1: {
+                    id: 3,
+                    name: 'تونر Vichy',
+                    brand: 'Vichy',
+                    price: 380000,
+                    originalPrice: null,
+                    quantity: 1,
+                    skinType: 'پوست مختلط',
+                    image: 'https://via.placeholder.com/120x120/f8d7da/db2777?text=Vichy'
+                },
+                2: {
+                    id: 4,
+                    name: 'سرم ویتامین C',
+                    brand: 'La Roche-Posay',
+                    price: 680000,
+                    originalPrice: null,
+                    quantity: 1,
+                    skinType: 'همه انواع پوست',
+                    image: 'https://via.placeholder.com/120x120/f8d7da/db2777?text=LRP+Serum'
+                }
+            };
+            
+            const product = recommendedProducts[productId];
+            if (product) {
+                const existingItem = cartItems.find(item => item.id === product.id);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cartItems.push(product);
+                }
+                renderCartItems();
+                showNotification('محصول به سبد خرید اضافه شد', 'success');
+            }
+        }
+        
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (cartItems.length === 0) {
+                showNotification('سبد خرید شما خالی است', 'error');
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+        
+        // Format price
+        function formatPrice(price) {
+            return price.toLocaleString('fa-IR');
+        }
+        
+        // Update cart count in header
+        function updateCartCount() {
+            const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+            const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountElement = document.querySelector('.cart-btn .count');
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+            }
+        }
+        
+        // Initialize cart
+        renderCartItems();
+        updateCartCount();
+        
+        // Allow Enter key for discount code
+        document.getElementById('discountCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                applyDiscount();
+            }
+        });
+    </script>
+    <script src="utils.js"></script>
+</body>
+</html>

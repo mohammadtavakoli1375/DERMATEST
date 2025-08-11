@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#f8f9fa"/>
+  <rect x="75" y="75" width="150" height="150" fill="#e9ecef" rx="10"/>
+  <circle cx="120" cy="120" r="15" fill="#6c757d"/>
+  <polygon points="105,150 135,120 165,150 180,135 195,150 195,180 105,180" fill="#6c757d"/>
+  <text x="150" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#6c757d">تصویر موجود نیست</text>
+</svg>

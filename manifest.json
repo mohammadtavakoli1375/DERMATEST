@@ -1,0 +1,80 @@
+{
+  "name": "درماتست - مراقبت هوشمند پوست",
+  "short_name": "درماتست",
+  "description": "پلتفرم هوشمند مراقبت از پوست با کوییز تشخیص نوع پوست و فروشگاه محصولات آرایشی",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#db2777",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "images/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["beauty", "shopping", "health"],
+  "screenshots": [
+    {
+      "src": "images/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "images/screenshot-narrow.png",
+      "sizes": "640x1136",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "فروشگاه",
+      "short_name": "فروشگاه",
+      "description": "مشاهده محصولات",
+      "url": "/shop.html",
+      "icons": [
+        {
+          "src": "images/shop-icon.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "کوییز پوست",
+      "short_name": "کوییز",
+      "description": "تشخیص نوع پوست",
+      "url": "/quiz.html",
+      "icons": [
+        {
+          "src": "images/quiz-icon.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "سبد خرید",
+      "short_name": "سبد",
+      "description": "مشاهده سبد خرید",
+      "url": "/cart.html",
+      "icons": [
+        {
+          "src": "images/cart-icon.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}

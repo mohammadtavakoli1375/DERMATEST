@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قوانین و مقررات - درماتست</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html#quiz" class="quiz-scroll-btn">کوییز پوست</a>
+                    <a href="index.html">خانه</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <style>
+        .terms-hero {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .terms-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .terms-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .terms-content {
+            padding: 80px 0;
+        }
+        
+        .terms-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 60px;
+        }
+        
+        .terms-sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--neomorphic-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .terms-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .terms-nav li {
+            margin-bottom: 12px;
+        }
+        
+        .terms-nav a {
+            display: block;
+            padding: 12px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .terms-nav a:hover,
+        .terms-nav a.active {
+            background: rgba(219, 39, 119, 0.1);
+            color: var(--primary-color);
+            transform: translateX(-5px);
+        }
+        
+        .terms-main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--neomorphic-shadow);
+        }
+        
+        .terms-section {
+            margin-bottom: 50px;
+            display: none;
+        }
+        
+        .terms-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .terms-section h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin: 30px 0 15px;
+            font-weight: 600;
+        }
+        
+        .terms-section h4 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin: 25px 0 12px;
+            font-weight: 600;
+        }
+        
+        .terms-section p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        
+        .terms-section ul,
+        .terms-section ol {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            padding-right: 25px;
+        }
+        
+        .terms-section li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border: 2px solid rgba(219, 39, 119, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .highlight-box h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fef3cd 0%, #ffeaa7 100%);
+            border: 2px solid #f39c12;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .warning-box h4 {
+            color: #e67e22;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 2px solid #2196f3;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .info-box h4 {
+            color: #1976d2;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-info {
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .contact-btn {
+            background: white;
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .last-updated {
+            background: rgba(219, 39, 119, 0.1);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        @media (max-width: 1024px) {
+            .terms-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .terms-sidebar {
+                position: static;
+                order: 2;
+            }
+            
+            .terms-main {
+                order: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .terms-content {
+                padding: 60px 0;
+            }
+            
+            .terms-main {
+                padding: 30px 20px;
+            }
+            
+            .terms-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+<style>/* hide-fa */ .fa,.fas,.far,.fab,[class^='fa-'],[class*=' fa-']{display:none!important}</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html">خانه</a>
+                    <a href="#" class="skin-quiz-btn">کوییز پوست</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Terms Hero -->
+    <section class="terms-hero">
+        <div class="container">
+            <h1>قوانین و مقررات</h1>
+            <p>شرایط و ضوابط استفاده از خدمات درماتست را با دقت مطالعه فرمایید</p>
+        </div>
+    </section>
+    
+    <!-- Terms Content -->
+    <div class="terms-content">
+        <div class="container">
+            <div class="terms-container">
+                <!-- Sidebar Navigation -->
+                <aside class="terms-sidebar">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-list"></i>
+                        فهرست مطالب
+                    </h3>
+                    <ul class="terms-nav">
+                        <li><a href="#general" class="nav-link active">کلیات</a></li>
+                        <li><a href="#registration" class="nav-link">ثبت‌نام و حساب کاربری</a></li>
+                        <li><a href="#orders" class="nav-link">سفارشات و خرید</a></li>
+                        <li><a href="#payment" class="nav-link">پرداخت و قیمت‌گذاری</a></li>
+                        <li><a href="#shipping" class="nav-link">ارسال و تحویل</a></li>
+                        <li><a href="#returns" class="nav-link">مرجوعی و تعویض</a></li>
+                        <li><a href="#privacy" class="nav-link">حریم خصوصی</a></li>
+                        <li><a href="#intellectual" class="nav-link">مالکیت فکری</a></li>
+                        <li><a href="#liability" class="nav-link">محدودیت مسئولیت</a></li>
+                        <li><a href="#changes" class="nav-link">تغییرات قوانین</a></li>
+                    </ul>
+                </aside>
+                
+                <!-- Main Content -->
+                <main class="terms-main">
+                    <div class="last-updated">
+                        <i class="fas fa-calendar-alt"></i>
+                        آخرین بروزرسانی: 15 آبان 1402
+                    </div>
+                    
+                    <!-- General Terms -->
+                    <section id="general" class="terms-section active">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            کلیات
+                        </h2>
+                        
+                        <p>
+                            به وب‌سایت درماتست خوش آمدید. این قوانین و مقررات شرایط استفاده از خدمات ما را تعیین می‌کند. 
+                            با استفاده از این وب‌سایت، شما موافقت خود را با این شرایط اعلام می‌کنید.
+                        </p>
+                        
+                        <h3>تعاریف</h3>
+                        <ul>
+                            <li><strong>درماتست:</strong> پلتفرم آنلاین فروش محصولات مراقبت از پوست</li>
+                            <li><strong>کاربر:</strong> هر شخص حقیقی یا حقوقی که از خدمات درماتست استفاده می‌کند</li>
+                            <li><strong>محصول:</strong> کالاها و خدماتی که از طریق درماتست عرضه می‌شوند</li>
+                            <li><strong>سفارش:</strong> درخواست خرید محصول توسط کاربر</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4>
+                                <i class="fas fa-exclamation-triangle"></i>
+                                مهم
+                            </h4>
+                            <p>
+                                استفاده از خدمات درماتست به منزله پذیرش کامل این قوانین و مقررات است. 
+                                در صورت عدم موافقت با هر یک از بندهای این قوانین، لطفاً از استفاده از خدمات ما خودداری کنید.
+                            </p>
+                        </div>
+                        
+                        <h3>شرایط عمومی استفاده</h3>
+                        <ol>
+                            <li>کاربران باید حداقل 18 سال سن داشته باشند</li>
+                            <li>ارائه اطلاعات صحیح و کامل الزامی است</li>
+                            <li>هر کاربر مسئول حفظ امنیت حساب کاربری خود است</li>
+                            <li>استفاده از خدمات باید مطابق قوانین جمهوری اسلامی ایران باشد</li>
+                        </ol>
+                    </section>
+                    
+                    <!-- Registration -->
+                    <section id="registration" class="terms-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            ثبت‌نام و حساب کاربری
+                        </h2>
+                        
+                        <h3>فرآیند ثبت‌نام</h3>
+                        <p>
+                            برای استفاده از خدمات درماتست، ایجاد حساب کاربری الزامی است. در فرآیند ثبت‌نام، 
+                            شما متعهد می‌شوید که اطلاعات صحیح و کامل ارائه دهید.
+                        </p>
+                        
+                        <h4>اطلاعات مورد نیاز:</h4>
+                        <ul>
+                            <li>نام و نام خانوادگی</li>
+                            <li>شماره تلفن همراه</li>
+                            <li>آدرس ایمیل</li>
+                            <li>آدرس پستی (برای ارسال سفارشات)</li>
+                        </ul>
+                        
+                        <div class="info-box">
+                            <h4>
+                                <i class="fas fa-shield-alt"></i>
+                                امنیت حساب کاربری
+                            </h4>
+                            <p>
+                                رمز عبور خود را محرمانه نگه دارید و آن را با دیگران به اشتراک نگذارید. 
+                                در صورت مشکوک شدن به نفوذ غیرمجاز، فوراً رمز عبور خود را تغییر دهید.
+                            </p>
+                        </div>
+                        
+                        <h3>مسئولیت‌های کاربر</h3>
+                        <ol>
+                            <li>حفظ محرمانگی اطلاعات ورود</li>
+                            <li>اطلاع‌رسانی فوری در صورت استفاده غیرمجاز از حساب</li>
+                            <li>بروزرسانی اطلاعات شخصی در صورت تغییر</li>
+                            <li>عدم ایجاد حساب‌های متعدد بدون مجوز</li>
+                        </ol>
+                    </section>
+                    
+                    <!-- Orders -->
+                    <section id="orders" class="terms-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            سفارشات و خرید
+                        </h2>
+                        
+                        <h3>فرآیند سفارش</h3>
+                        <p>
+                            پس از انتخاب محصولات و افزودن به سبد خرید، شما می‌توانید فرآیند خرید را تکمیل کنید. 
+                            تأیید نهایی سفارش پس از پرداخت موفق انجام می‌شود.
+                        </p>
+                        
+                        <h4>مراحل ثبت سفارش:</h4>
+                        <ol>
+                            <li>انتخاب محصولات و افزودن به سبد خرید</li>
+                            <li>بررسی و تأیید سبد خرید</li>
+                            <li>وارد کردن اطلاعات ارسال</li>
+                            <li>انتخاب روش پرداخت</li>
+                            <li>تأیید نهایی و پرداخت</li>
+                        </ol>
+                        
+                        <div class="warning-box">
+                            <h4>
+                                <i class="fas fa-exclamation-triangle"></i>
+                                توجه مهم
+                            </h4>
+                            <p>
+                                پس از تأیید نهایی سفارش، امکان لغو یا تغییر آن محدود است. 
+                                لطفاً قبل از تأیید، تمام جزئیات سفارش را با دقت بررسی کنید.
+                            </p>
+                        </div>
+                        
+                        <h3>موجودی محصولات</h3>
+                        <p>
+                            درماتست تلاش می‌کند تا اطلاعات موجودی محصولات را به‌روز نگه دارد، اما در صورت عدم موجودی 
+                            محصول پس از ثبت سفارش، مبلغ پرداختی بازگردانده خواهد شد.
+                        </p>
+                        
+                        <h3>لغو سفارش</h3>
+                        <ul>
+                            <li>تا قبل از ارسال: امکان لغو رایگان</li>
+                            <li>پس از ارسال: طبق قوانین مرجوعی</li>
+                            <li>محصولات ویژه: ممکن است قابل لغو نباشند</li>
+                        </ul>
+                    </section>
+                    
+                    <!-- Payment -->
+                    <section id="payment" class="terms-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            پرداخت و قیمت‌گذاری
+                        </h2>
+                        
+                        <h3>روش‌های پرداخت</h3>
+                        <p>
+                            درماتست روش‌های مختلف پرداخت را برای راحتی مشتریان فراهم کرده است:
+                        </p>
+                        
+                        <ul>
+                            <li>پرداخت آنلاین از طریق درگاه‌های بانکی</li>
+                            <li>پرداخت با کارت‌های عضو شبکه شتاب</li>
+                            <li>پرداخت در محل (برای شهرهای تحت پوشش)</li>
+                            <li>پرداخت اقساطی (برای خریدهای بالای مبلغ مشخص)</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4>
+                                <i class="fas fa-lock"></i>
+                                امنیت پرداخت
+                            </h4>
+                            <p>
+                                تمام تراکنش‌های مالی از طریق درگاه‌های امن بانکی انجام می‌شود و 
+                                درماتست هیچ‌گونه اطلاعات مالی شما را ذخیره نمی‌کند.
+                            </p>
+                        </div>
+                        
+                        <h3>قیمت‌گذاری</h3>
+                        <p>
+                            قیمت‌های نمایش داده شده شامل مالیات بر ارزش افزوده است. هزینه ارسال بر اساس 
+                            محل تحویل و وزن محصولات محاسبه می‌شود.
+                        </p>
+                        
+                        <h4>تخفیف‌ها و کدهای تخفیف:</h4>
+                        <ul>
+                            <li>کدهای تخفیف دارای تاریخ انقضا هستند</li>
+                            <li>هر کد تخفیف فقط یک بار قابل استفاده است</li>
+                            <li>امکان ترکیب چندین کد تخفیف وجود ندارد</li>
+                            <li>تخفیف‌ها شامل هزینه ارسال نمی‌شوند</li>
+                        </ul>
+                        
+                        <h3>بازگشت وجه</h3>
+                        <p>
+                            در صورت لغو سفارش یا مرجوعی محصول، مبلغ پرداختی ظرف 3-7 روز کاری 
+                            به حساب مشتری بازگردانده می‌شود.
+                        </p>
+                    </section>
+                    
+                    <!-- Shipping -->
+                    <section id="shipping" class="terms-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            ارسال و تحویل
+                        </h2>
+                        
+                        <h3>مناطق تحت پوشش</h3>
+                        <p>
+                            درماتست به تمام شهرهای ایران ارسال انجام می‌دهد. زمان ارسال بر اساس 
+                            فاصله جغرافیایی متفاوت است.
+                        </p>
+                        
+                        <h4>زمان‌بندی ارسال:</h4>
+                        <ul>
+                            <li><strong>شهرهای اصلی:</strong> 24 ساعت</li>
+                            <li><strong>شهرهای بزرگ:</strong> 2-3 روز کاری</li>
+                            <li><strong>سایر شهرها:</strong> 3-5 روز کاری</li>
+                            <li><strong>مناطق دورافتاده:</strong> 5-7 روز کاری</li>
+                        </ul>
+                        
+                        <div class="info-box">
+                            <h4>
+                                <i class="fas fa-gift"></i>
+                                ارسال رایگان
+                            </h4>
+                            <p>
+                                برای سفارشات بالای 500 هزار تومان، ارسال به صورت رایگان انجام می‌شود.
+                            </p>
+                        </div>
+                        
+                        <h3>نحوه بسته‌بندی</h3>
+                        <p>
+                            تمام محصولات با بسته‌بندی مناسب و ایمن ارسال می‌شوند. محصولات شکستنی 
+                            با حفاظت اضافی بسته‌بندی می‌شوند.
+                        </p>
+                        
+                        <h3>تحویل سفارش</h3>
+                        <ul>
+                            <li>تحویل در آدرس مشخص شده توسط مشتری</li>
+                            <li>ارائه کد رهگیری برای پیگیری مرسوله</li>
+                            <li>اطلاع‌رسانی از طریق پیامک در مراحل مختلف ارسال</li>
+                            <li>امکان تغییر آدرس تحویل تا قبل از ارسال</li>
+                        </ul>
+                        
+                        <div class="warning-box">
+                            <h4>
+                                <i class="fas fa-clock"></i>
+                                مهلت تحویل
+                            </h4>
+                            <p>
+                                در صورت عدم حضور گیرنده در آدرس مشخص شده، مرسوله به مدت 3 روز 
+                                در دفتر پست محل نگهداری می‌شود.
+                            </p>
+                        </div>
+                    </section>
+                    
+                    <!-- Returns -->
+                    <section id="returns" class="terms-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-undo"></i>
+                            </div>
+                            مرجوعی و تعویض
+                        </h2>
+                        
+                        <h3>شرایط مرجوعی</h3>
+                        <p>
+                            مشتریان می‌توانند تا 7 روز پس از دریافت محصول، در صورت رضایت نداشتن، 
+                            محصول را مرجوع کنند.
+                        </p>
+                        
+                        <h4>شرایط لازم برای مرجوعی:</h4>
+                        <ul>
+                            <li>سالم بودن بسته‌بندی اصلی</li>
+                            <li>عدم استفاده از محصول</li>
+                            <li>داشتن فاکتور خرید</li>
+                            <li>عدم تغییر در ظاهر محصول</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4>
+                                <i class="fas fa-ban"></i>
+                                محصولات غیرقابل مرجوعی
+                            </h4>
+                            <p>
+                                محصولات بهداشتی، کرم‌ها و لوسیون‌های باز شده، و محصولات شخصی 
+                                به دلایل بهداشتی قابل مرجوعی نیستند.
+                            </p>
+                        </div>
+                        
+                        <h3>فرآیند مرجوعی</h3>
+                        <ol>
+                            <li>تماس با پشتیبانی و اعلام درخواست مرجوعی</li>
+                            <li>دریافت کد مرجوعی</li>
+                            <li>ارسال محصول به آدرس مشخص شده</li>
+                            <li>بررسی محصول توسط تیم کنترل کیفیت</li>
+                            <li>بازگشت وجه یا ارسال محصول جایگزین</li>
+                        </ol>
+                        
+                        <h3>تعویض محصول</h3>
+                        <p>
+                            در صورت دریافت محصول معیوب یا اشتباه، درماتست متعهد به تعویض فوری 
+                            محصول است. هزینه ارسال محصول جایگزین بر عهده درماتست خواهد بود.
+                        </p>
+                        
+                        <h4>مراحل تعویض:</h4>
+                        <ul>
+                            <li>گزارش فوری مشکل به پشتیبانی</li>
+                            <li>ارسال تصاویر محصول معیوب</li>
+                            <li>دریافت محصول جایگزین</li>
+                            <li>ارسال محصول معیوب (در صورت درخواست)</li>
+                        </ul>
+                    </section>
+                    
+                    <!-- Privacy -->
+                    <section id="privacy" class="terms-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            حریم خصوصی
+                        </h2>
+                        
+                        <p>
+                            درماتست متعهد به حفظ حریم خصوصی کاربران است. اطلاعات شخصی شما 
+                            تنها برای ارائه خدمات بهتر استفاده می‌شود.
+                        </p>
+                        
+                        <h3>جمع‌آوری اطلاعات</h3>
+                        <p>ما انواع زیر اطلاعات را جمع‌آوری می‌کنیم:</p>
+                        
+                        <ul>
+                            <li>اطلاعات شخصی (نام، آدرس، تلفن، ایمیل)</li>
+                            <li>اطلاعات سفارشات و خریدها</li>
+                            <li>اطلاعات مرور وب‌سایت</li>
+                            <li>ترجیحات و علایق کاربر</li>
+                        </ul>
+                        
+                        <h3>استفاده از اطلاعات</h3>
+                        <ul>
+                            <li>پردازش و ارسال سفارشات</li>
+                            <li>ارائه پشتیبانی مشتریان</li>
+                            <li>بهبود خدمات و محصولات</li>
+                            <li>ارسال اطلاعات تبلیغاتی (با رضایت کاربر)</li>
+                        </ul>
+                        
+                        <div class="info-box">
+                            <h4>
+                                <i class="fas fa-lock"></i>
+                                امنیت اطلاعات
+                            </h4>
+                            <p>
+                                تمام اطلاعات شخصی با استفاده از تکنولوژی‌های امنیتی پیشرفته 
+                                محافظت می‌شوند و هرگز با اشخاص ثالث به اشتراک گذاشته نمی‌شوند.
+                            </p>
+                        </div>
+                        
+                        <h3>حقوق کاربران</h3>
+                        <ul>
+                            <li>دسترسی به اطلاعات شخصی</li>
+                            <li>درخواست تصحیح اطلاعات</li>
+                            <li>درخواست حذف اطلاعات</li>
+                            <li>انصراف از دریافت ایمیل‌های تبلیغاتی</li>
+                        </ul>
+                    </section>
+                    
+                    <!-- Intellectual Property -->
+                    <section id="intellectual" class="terms-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-copyright"></i>
+                            </div>
+                            مالکیت فکری
+                        </h2>
+                        
+                        <p>
+                            تمام محتویات وب‌سایت درماتست شامل متن، تصاویر، طراحی، لوگو و کدهای برنامه‌نویسی 
+                            تحت حمایت قوانین مالکیت فکری قرار دارند.
+                        </p>
+                        
+                        <h3>حقوق کپی‌رایت</h3>
+                        <ul>
+                            <li>تمام محتویات متعلق به درماتست یا شرکای مجاز است</li>
+                            <li>کپی‌برداری بدون مجوز ممنوع است</li>
+                            <li>استفاده تجاری از محتویات نیاز به مجوز دارد</li>
+                            <li>نقل قول با ذکر منبع مجاز است</li>
+                        </ul>
+                        
+                        <div class="warning-box">
+                            <h4>
+                                <i class="fas fa-gavel"></i>
+                                هشدار قانونی
+                            </h4>
+                            <p>
+                                نقض حقوق مالکیت فکری پیگرد قانونی در پی خواهد داشت. 
+                                از کپی‌برداری غیرمجاز محتویات خودداری کنید.
+                            </p>
+                        </div>
+                        
+                        <h3>علائم تجاری</h3>
+                        <p>
+                            نام "درماتست" و لوگوی آن علائم تجاری ثبت شده هستند و استفاده غیرمجاز 
+                            از آن‌ها ممنوع است.
+                        </p>
+                        
+                        <h3>محتوای کاربران</h3>
+                        <p>
+                            با ارسال نظرات، تصاویر یا هر نوع محتوا به درماتست، شما مجوز استفاده 
+                            از آن محتوا را به ما می‌دهید.
+                        </p>
+                    </section>
+                    
+                    <!-- Liability -->
+                    <section id="liability" class="terms-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            محدودیت مسئولیت
+                        </h2>
+                        
+                        <p>
+                            درماتست تلاش می‌کند بهترین خدمات را ارائه دهد، اما در برخی موارد 
+                            مسئولیت محدودی دارد.
+                        </p>
+                        
+                        <h3>محدودیت‌های مسئولیت</h3>
+                        <ul>
+                            <li>قطعی موقت سرویس به دلایل فنی</li>
+                            <li>خطاهای اطلاعاتی ناشی از منابع خارجی</li>
+                            <li>تأخیر در ارسال به دلایل خارج از کنترل</li>
+                            <li>مشکلات ناشی از سوء استفاده کاربران</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4>
+                                <i class="fas fa-handshake"></i>
+                                تعهدات درماتست
+                            </h4>
+                            <p>
+                                ما متعهد به ارائه محصولات اصل، خدمات مطلوب و پشتیبانی مناسب هستیم. 
+                                در صورت بروز مشکل، تمام تلاش خود را برای حل آن به کار می‌بریم.
+                            </p>
+                        </div>
+                        
+                        <h3>مسئولیت کاربران</h3>
+                        <ul>
+                            <li>استفاده صحیح از محصولات</li>
+                            <li>رعایت دستورالعمل‌های استفاده</li>
+                            <li>اطلاع‌رسانی فوری در صورت مشکل</li>
+                            <li>همکاری در فرآیند حل مشکلات</li>
+                        </ul>
+                        
+                        <h3>حل اختلاف</h3>
+                        <p>
+                            در صورت بروز اختلاف، ابتدا از طریق مذاکره مستقیم سعی در حل مشکل خواهیم کرد. 
+                            در غیر این صورت، موضوع به مراجع قضایی صالح ارجاع خواهد شد.
+                        </p>
+                    </section>
+                    
+                    <!-- Changes -->
+                    <section id="changes" class="terms-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            تغییرات قوانین
+                        </h2>
+                        
+                        <p>
+                            درماتست حق تغییر این قوانین و مقررات را در هر زمان محفوظ می‌دارد. 
+                            تغییرات از طریق وب‌سایت اطلاع‌رسانی خواهد شد.
+                        </p>
+                        
+                        <h3>نحوه اطلاع‌رسانی</h3>
+                        <ul>
+                            <li>انتشار در وب‌سایت</li>
+                            <li>ارسال ایمیل به کاربران</li>
+                            <li>اطلاع‌رسانی از طریق پیامک</li>
+                            <li>اعلان در حساب کاربری</li>
+                        </ul>
+                        
+                        <div class="info-box">
+                            <h4>
+                                <i class="fas fa-bell"></i>
+                                اطلاع‌رسانی تغییرات
+                            </h4>
+                            <p>
+                                تغییرات مهم حداقل 30 روز قبل از اجرا اطلاع‌رسانی می‌شوند تا 
+                                کاربران فرصت کافی برای بررسی داشته باشند.
+                            </p>
+                        </div>
+                        
+                        <h3>اعتراض به تغییرات</h3>
+                        <p>
+                            در صورت عدم موافقت با تغییرات جدید، کاربران می‌توانند حساب خود را 
+                            غیرفعال کرده و از خدمات استفاده نکنند.
+                        </p>
+                        
+                        <h3>تاریخ اجرا</h3>
+                        <p>
+                            این قوانین از تاریخ 15 آبان 1402 لازم‌الاجرا بوده و آخرین بروزرسانی 
+                            در همین تاریخ انجام شده است.
+                        </p>
+                    </section>
+                    
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        <h3>سوال یا ابهامی دارید؟</h3>
+                        <p>
+                            برای هرگونه سوال در مورد این قوانین و مقررات، با تیم پشتیبانی ما تماس بگیرید
+                        </p>
+                        <a href="contact.html" class="contact-btn">
+                            <i class="fas fa-phone"></i>
+                            تماس با پشتیبانی
+                        </a>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </div>
+                    <p>پلتفرم علمی مراقبت از پوست</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="shop.html">فروشگاه</a></li>
+                        <li><a href="blog.html">بلاگ</a></li>
+                        <li><a href="about.html">درباره‌ما</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="#">کوییز تعیین نوع پوست</a></li>
+                        <li><a href="#">مشاوره آنلاین</a></li>
+                        <li><a href="#">پیشنهاد محصول</a></li>
+                        <li><a href="dashboard.html">حساب کاربری</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>پشتیبانی</h4>
+                    <ul>
+                        <li><a href="contact.html">تماس با ما</a></li>
+                        <li><a href="#">سوالات متداول</a></li>
+                        <li><a href="#">راهنمای خرید</a></li>
+                        <li><a href="#">ضمانت بازگشت</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="terms.html">قوانین و مقررات</a>
+                    <a href="privacy.html">حریم خصوصی</a>
+                    <a href="#">شرایط استفاده</a>
+                </div>
+                <p>&copy; 1402 درماتست. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="icon-replacer.js"></script>
+<script src="script.js"></script>
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.terms-section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حریم خصوصی - درماتست</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html#quiz" class="quiz-scroll-btn">کوییز پوست</a>
+                    <a href="index.html">خانه</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <style>
+        .privacy-hero {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .privacy-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .privacy-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .privacy-content {
+            padding: 80px 0;
+        }
+        
+        .privacy-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 60px;
+        }
+        
+        .privacy-sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--neomorphic-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .privacy-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .privacy-nav li {
+            margin-bottom: 12px;
+        }
+        
+        .privacy-nav a {
+            display: block;
+            padding: 12px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .privacy-nav a:hover,
+        .privacy-nav a.active {
+            background: rgba(219, 39, 119, 0.1);
+            color: var(--primary-color);
+            transform: translateX(-5px);
+        }
+        
+        .privacy-main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--neomorphic-shadow);
+        }
+        
+        .privacy-section {
+            margin-bottom: 50px;
+            display: none;
+        }
+        
+        .privacy-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .privacy-section h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin: 30px 0 15px;
+            font-weight: 600;
+        }
+        
+        .privacy-section h4 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin: 25px 0 12px;
+            font-weight: 600;
+        }
+        
+        .privacy-section p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        
+        .privacy-section ul,
+        .privacy-section ol {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            padding-right: 25px;
+        }
+        
+        .privacy-section li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border: 2px solid rgba(219, 39, 119, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .highlight-box h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fef3cd 0%, #ffeaa7 100%);
+            border: 2px solid #f39c12;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .warning-box h4 {
+            color: #e67e22;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 2px solid #2196f3;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .info-box h4 {
+            color: #1976d2;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .data-table th {
+            background: var(--gradient);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .data-table tr:hover {
+            background: rgba(219, 39, 119, 0.05);
+        }
+        
+        .contact-info {
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .contact-btn {
+            background: white;
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .last-updated {
+            background: rgba(219, 39, 119, 0.1);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .rights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .right-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 2px solid rgba(219, 39, 119, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .right-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .right-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .right-card h4 {
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+        
+        .right-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .privacy-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .privacy-sidebar {
+                position: static;
+                order: 2;
+            }
+            
+            .privacy-main {
+                order: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .privacy-content {
+                padding: 60px 0;
+            }
+            
+            .privacy-main {
+                padding: 30px 20px;
+            }
+            
+            .privacy-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .rights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<style>/* hide-fa */ .fa,.fas,.far,.fab,[class^='fa-'],[class*=' fa-']{display:none!important}</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html">خانه</a>
+                    <a href="#" class="skin-quiz-btn">کوییز پوست</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Privacy Hero -->
+    <section class="privacy-hero">
+        <div class="container">
+            <h1>حریم خصوصی</h1>
+            <p>ما متعهد به حفظ حریم خصوصی و امنیت اطلاعات شخصی شما هستیم</p>
+        </div>
+    </section>
+    
+    <!-- Privacy Content -->
+    <div class="privacy-content">
+        <div class="container">
+            <div class="privacy-container">
+                <!-- Sidebar Navigation -->
+                <aside class="privacy-sidebar">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-list"></i>
+                        فهرست مطالب
+                    </h3>
+                    <ul class="privacy-nav">
+                        <li><a href="#overview" class="nav-link active">مقدمه</a></li>
+                        <li><a href="#collection" class="nav-link">جمع‌آوری اطلاعات</a></li>
+                        <li><a href="#usage" class="nav-link">استفاده از اطلاعات</a></li>
+                        <li><a href="#sharing" class="nav-link">اشتراک‌گذاری</a></li>
+                        <li><a href="#security" class="nav-link">امنیت اطلاعات</a></li>
+                        <li><a href="#cookies" class="nav-link">کوکی‌ها</a></li>
+                        <li><a href="#rights" class="nav-link">حقوق کاربران</a></li>
+                        <li><a href="#children" class="nav-link">حریم کودکان</a></li>
+                        <li><a href="#changes" class="nav-link">تغییرات</a></li>
+                        <li><a href="#contact" class="nav-link">تماس با ما</a></li>
+                    </ul>
+                </aside>
+                
+                <!-- Main Content -->
+                <main class="privacy-main">
+                    <div class="last-updated">
+                        <i class="fas fa-calendar-alt"></i>
+                        آخرین بروزرسانی: 15 آبان 1402
+                    </div>
+                    
+                    <!-- Overview -->
+                    <section id="overview" class="privacy-section active">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            مقدمه
+                        </h2>
+                        
+                        <p>
+                            در درماتست، حفظ حریم خصوصی و امنیت اطلاعات شخصی شما برای ما بسیار مهم است. 
+                            این سند نحوه جمع‌آوری، استفاده، ذخیره‌سازی و محافظت از اطلاعات شما را توضیح می‌دهد.
+                        </p>
+                        
+                        <div class="highlight-box">
+                            <h4>
+                                <i class="fas fa-heart"></i>
+                                تعهد ما
+                            </h4>
+                            <p>
+                                ما متعهد هستیم که اطلاعات شخصی شما را با بالاترین استانداردهای امنیتی محافظت کنیم 
+                                و تنها برای ارائه خدمات بهتر از آن‌ها استفاده کنیم.
+                            </p>
+                        </div>
+                        
+                        <h3>اصول کلی</h3>
+                        <ul>
+                            <li><strong>شفافیت:</strong> همیشه در مورد نحوه استفاده از اطلاعات شما صادق هستیم</li>
+                            <li><strong>کنترل:</strong> شما کنترل کاملی بر اطلاعات شخصی‌تان دارید</li>
+                            <li><strong>امنیت:</strong> از پیشرفته‌ترین تکنولوژی‌های امنیتی استفاده می‌کنیم</li>
+                            <li><strong>محدودیت:</strong> تنها اطلاعات ضروری را جمع‌آوری می‌کنیم</li>
+                        </ul>
+                        
+                        <h3>دامنه کاربرد</h3>
+                        <p>
+                            این سیاست حریم خصوصی برای تمام خدمات درماتست شامل وب‌سایت، اپلیکیشن موبایل، 
+                            و سایر پلتفرم‌های دیجیتال ما اعمال می‌شود.
+                        </p>
+                    </section>
+                    
+                    <!-- Data Collection -->
+                    <section id="collection" class="privacy-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            جمع‌آوری اطلاعات
+                        </h2>
+                        
+                        <p>
+                            ما انواع مختلفی از اطلاعات را برای ارائه خدمات بهتر جمع‌آوری می‌کنیم. 
+                            این اطلاعات به سه دسته تقسیم می‌شوند:
+                        </p>
+                        
+                        <h3>اطلاعات شخصی</h3>
+                        <p>اطلاعاتی که شما مستقیماً در اختیار ما قرار می‌دهید:</p>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>نوع اطلاعات</th>
+                                    <th>مثال</th>
+                                    <th>هدف جمع‌آوری</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>اطلاعات هویتی</td>
+                                    <td>نام، نام خانوادگی، تاریخ تولد</td>
+                                    <td>شناسایی و شخصی‌سازی خدمات</td>
+                                </tr>
+                                <tr>
+                                    <td>اطلاعات تماس</td>
+                                    <td>ایمیل، شماره تلفن، آدرس</td>
+                                    <td>ارتباط و ارسال سفارشات</td>
+                                </tr>
+                                <tr>
+                                    <td>اطلاعات پرداخت</td>
+                                    <td>شماره کارت، آدرس صورتحساب</td>
+                                    <td>پردازش پرداخت‌ها</td>
+                                </tr>
+                                <tr>
+                                    <td>اطلاعات پوست</td>
+                                    <td>نوع پوست، مشکلات پوستی</td>
+                                    <td>پیشنهاد محصولات مناسب</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <h3>اطلاعات فنی</h3>
+                        <p>اطلاعاتی که به صورت خودکار جمع‌آوری می‌شود:</p>
+                        <ul>
+                            <li>آدرس IP و موقعیت جغرافیایی تقریبی</li>
+                            <li>نوع مرورگر و سیستم عامل</li>
+                            <li>صفحات بازدید شده و مدت زمان حضور</li>
+                            <li>منبع ورود به سایت</li>
+                        </ul>
+                        
+                        <h3>اطلاعات رفتاری</h3>
+                        <p>اطلاعات مربوط به نحوه استفاده شما از خدمات:</p>
+                        <ul>
+                            <li>تاریخچه خریدها و جستجوها</li>
+                            <li>محصولات مورد علاقه</li>
+                            <li>تعاملات با محتوا و تبلیغات</li>
+                            <li>ترجیحات و تنظیمات</li>
+                        </ul>
+                        
+                        <div class="info-box">
+                            <h4>
+                                <i class="fas fa-hand-paper"></i>
+                                رضایت شما
+                            </h4>
+                            <p>
+                                جمع‌آوری اطلاعات حساس (مانند اطلاعات سلامت پوست) تنها با رضایت صریح شما انجام می‌شود 
+                                و شما می‌توانید هر زمان این رضایت را پس بگیرید.
+                            </p>
+                        </div>
+                    </section>
+                    
+                    <!-- Data Usage -->
+                    <section id="usage" class="privacy-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            استفاده از اطلاعات
+                        </h2>
+                        
+                        <p>
+                            اطلاعات جمع‌آوری شده برای اهداف مشخص و مشروع استفاده می‌شود. 
+                            در ادامه اهداف اصلی استفاده از اطلاعات شما آمده است:
+                        </p>
+                        
+                        <h3>ارائه خدمات</h3>
+                        <ul>
+                            <li>پردازش و ارسال سفارشات</li>
+                            <li>ارائه پشتیبانی مشتریان</li>
+                            <li>مدیریت حساب کاربری</li>
+                            <li>ارائه مشاوره تخصصی</li>
+                        </ul>
+                        
+                        <h3>شخصی‌سازی تجربه</h3>
+                        <ul>
+                            <li>پیشنهاد محصولات مناسب بر اساس نوع پوست</li>
+                            <li>نمایش محتوای مرتبط</li>
+                            <li>تنظیم ترجیحات کاربری</li>
+                            <li>بهبود رابط کاربری</li>
+                        </ul>
+                        
+                        <h3>ارتباطات</h3>
+                        <ul>
+                            <li>ارسال اطلاعیه‌های مهم</li>
+                            <li>اطلاع‌رسانی درباره سفارشات</li>
+                            <li>ارسال خبرنامه (با رضایت شما)</li>
+                            <li>پیگیری نظرسنجی‌ها</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4>
+                                <i class="fas fa-chart-line"></i>
+                                تحلیل و بهبود
+                            </h4>
+                            <p>
+                                از اطلاعات ناشناس و تجمیعی برای تحلیل عملکرد سایت، شناسایی روندها، 
+                                و بهبود کیفیت خدمات استفاده می‌کنیم.
+                            </p>
+                        </div>
+                        
+                        <h3>امنیت و تشخیص تقلب</h3>
+                        <ul>
+                            <li>تشخیص و جلوگیری از فعالیت‌های مشکوک</li>
+                            <li>محافظت از حساب‌های کاربری</li>
+                            <li>بررسی تراکنش‌های مالی</li>
+                            <li>حفظ امنیت پلتفرم</li>
+                        </ul>
+                        
+                        <h3>الزامات قانونی</h3>
+                        <p>
+                            در موارد خاص، ممکن است برای رعایت قوانین یا پاسخ به درخواست‌های مقامات قضایی، 
+                            از اطلاعات شما استفاده کنیم.
+                        </p>
+                    </section>
+                    
+                    <!-- Data Sharing -->
+                    <section id="sharing" class="privacy-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            اشتراک‌گذاری اطلاعات
+                        </h2>
+                        
+                        <p>
+                            درماتست اطلاعات شخصی شما را فروخته یا اجاره نمی‌دهد. با این حال، 
+                            در موارد محدود ممکن است اطلاعات را با اشخاص ثالث به اشتراک بگذاریم:
+                        </p>
+                        
+                        <h3>شرکای خدماتی</h3>
+                        <p>با شرکت‌هایی که خدمات زیر را ارائه می‌دهند:</p>
+                        <ul>
+                            <li><strong>ارسال:</strong> شرکت‌های پست و پیک برای تحویل سفارشات</li>
+                            <li><strong>پرداخت:</strong> درگاه‌های پرداخت برای پردازش تراکنش‌ها</li>
+                            <li><strong>تحلیل:</strong> سرویس‌های تحلیل وب برای بهبود عملکرد</li>
+                            <li><strong>پشتیبانی:</strong> سیستم‌های مدیریت ارتباط با مشتری</li>
+                        </ul>
+                        
+                        <div class="warning-box">
+                            <h4>
+                                <i class="fas fa-shield-alt"></i>
+                                حفاظت از اطلاعات
+                            </h4>
+                            <p>
+                                تمام شرکای ما موظف به رعایت استانداردهای سخت‌گیرانه حفاظت از اطلاعات هستند 
+                                و تنها می‌توانند از اطلاعات برای اهداف مشخص شده استفاده کنند.
+                            </p>
+                        </div>
+                        
+                        <h3>الزامات قانونی</h3>
+                        <p>ممکن است در موارد زیر اطلاعات را افشا کنیم:</p>
+                        <ul>
+                            <li>پاسخ به احضاریه‌های قضایی</li>
+                            <li>همکاری با مقامات قانونی</li>
+                            <li>محافظت از حقوق و امنیت</li>
+                            <li>جلوگیری از فعالیت‌های غیرقانونی</li>
+                        </ul>
+                        
+                        <h3>انتقال کسب‌وکار</h3>
+                        <p>
+                            در صورت ادغام، فروش، یا انتقال کسب‌وکار، اطلاعات شما ممکن است 
+                            به مالک جدید منتقل شود، البته با حفظ همان سطح حفاظت.
+                        </p>
+                        
+                        <h3>رضایت شما</h3>
+                        <p>
+                            در سایر موارد، تنها با رضایت صریح شما اطلاعات را با اشخاص ثالث 
+                            به اشتراک خواهیم گذاشت.
+                        </p>
+                    </section>
+                    
+                    <!-- Security -->
+                    <section id="security" class="privacy-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            امنیت اطلاعات
+                        </h2>
+                        
+                        <p>
+                            امنیت اطلاعات شما برای ما اولویت اول است. ما از تکنولوژی‌های پیشرفته 
+                            و بهترین شیوه‌های صنعتی برای محافظت از اطلاعات استفاده می‌کنیم.
+                        </p>
+                        
+                        <h3>تدابیر فنی</h3>
+                        <ul>
+                            <li><strong>رمزگذاری:</strong> تمام اطلاعات حساس با الگوریتم‌های قوی رمزگذاری می‌شوند</li>
+                            <li><strong>SSL/TLS:</strong> تمام ارتباطات از طریق پروتکل‌های امن انجام می‌شود</li>
+                            <li><strong>فایروال:</strong> سیستم‌های پیشرفته محافظت از نفوذ</li>
+                            <li><strong>پشتیبان‌گیری:</strong> پشتیبان‌گیری منظم و امن از اطلاعات</li>
+                        </ul>
+                        
+                        <h3>تدابیر سازمانی</h3>
+                        <ul>
+                            <li>دسترسی محدود به اطلاعات بر اساس نیاز</li>
+                            <li>آموزش مداوم کارکنان در زمینه امنیت</li>
+                            <li>نظارت مستمر بر سیستم‌ها</li>
+                            <li>بررسی‌های امنیتی منظم</li>
+                        </ul>
+                        
+                        <div class="info-box">
+                            <h4>
+                                <i class="fas fa-certificate"></i>
+                                استانداردهای امنیتی
+                            </h4>
+                            <p>
+                                سیستم‌های ما مطابق با استانداردهای بین‌المللی امنیت اطلاعات 
+                                طراحی و پیاده‌سازی شده‌اند.
+                            </p>
+                        </div>
+                        
+                        <h3>مسئولیت شما</h3>
+                        <p>برای حفظ امنیت حساب خود:</p>
+                        <ul>
+                            <li>رمز عبور قوی انتخاب کنید</li>
+                            <li>رمز عبور را با دیگران به اشتراک نگذارید</li>
+                            <li>از شبکه‌های وای‌فای عمومی برای خریدهای آنلاین استفاده نکنید</li>
+                            <li>فعالیت‌های مشکوک را فوراً گزارش دهید</li>
+                        </ul>
+                        
+                        <h3>گزارش نقض امنیت</h3>
+                        <p>
+                            در صورت بروز هرگونه نقض امنیتی که ممکن است بر اطلاعات شما تأثیر بگذارد، 
+                            فوراً شما را مطلع خواهیم کرد و اقدامات لازم را انجام خواهیم داد.
+                        </p>
+                    </section>
+                    
+                    <!-- Cookies -->
+                    <section id="cookies" class="privacy-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-cookie-bite"></i>
+                            </div>
+                            کوکی‌ها و تکنولوژی‌های ردیابی
+                        </h2>
+                        
+                        <p>
+                            ما از کوکی‌ها و تکنولوژی‌های مشابه برای بهبود تجربه کاربری، 
+                            تحلیل ترافیک، و شخصی‌سازی محتوا استفاده می‌کنیم.
+                        </p>
+                        
+                        <h3>انواع کوکی‌ها</h3>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>نوع کوکی</th>
+                                    <th>هدف</th>
+                                    <th>مدت نگهداری</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ضروری</td>
+                                    <td>عملکرد اساسی سایت</td>
+                                    <td>تا پایان جلسه</td>
+                                </tr>
+                                <tr>
+                                    <td>عملکردی</td>
+                                    <td>بهبود تجربه کاربری</td>
+                                    <td>تا 1 سال</td>
+                                </tr>
+                                <tr>
+                                    <td>تحلیلی</td>
+                                    <td>تحلیل رفتار کاربران</td>
+                                    <td>تا 2 سال</td>
+                                </tr>
+                                <tr>
+                                    <td>تبلیغاتی</td>
+                                    <td>نمایش تبلیغات مرتبط</td>
+                                    <td>تا 1 سال</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <h3>مدیریت کوکی‌ها</h3>
+                        <p>شما می‌توانید کوکی‌ها را کنترل کنید:</p>
+                        <ul>
+                            <li>از طریق تنظیمات مرورگر</li>
+                            <li>استفاده از ابزارهای مدیریت کوکی</li>
+                            <li>انتخاب در پنل تنظیمات سایت</li>
+                            <li>حذف کوکی‌های موجود</li>
+                        </ul>
+                        
+                        <div class="warning-box">
+                            <h4>
+                                <i class="fas fa-exclamation-triangle"></i>
+                                توجه
+                            </h4>
+                            <p>
+                                غیرفعال کردن برخی کوکی‌ها ممکن است بر عملکرد سایت تأثیر بگذارد 
+                                و برخی ویژگی‌ها را محدود کند.
+                            </p>
+                        </div>
+                        
+                        <h3>کوکی‌های شخص ثالث</h3>
+                        <p>ممکن است کوکی‌هایی از سرویس‌های زیر دریافت کنید:</p>
+                        <ul>
+                            <li>Google Analytics برای تحلیل ترافیک</li>
+                            <li>شبکه‌های اجتماعی برای اشتراک‌گذاری</li>
+                            <li>سرویس‌های پرداخت برای تراکنش‌ها</li>
+                            <li>پلتفرم‌های تبلیغاتی</li>
+                        </ul>
+                    </section>
+                    
+                    <!-- User Rights -->
+                    <section id="rights" class="privacy-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            حقوق کاربران
+                        </h2>
+                        
+                        <p>
+                            شما حقوق مختلفی در رابطه با اطلاعات شخصی‌تان دارید. 
+                            ما متعهد به احترام و اجرای این حقوق هستیم.
+                        </p>
+                        
+                        <div class="rights-grid">
+                            <div class="right-card">
+                                <i class="fas fa-eye"></i>
+                                <h4>حق دسترسی</h4>
+                                <p>مشاهده اطلاعات شخصی ذخیره شده</p>
+                            </div>
+                            
+                            <div class="right-card">
+                                <i class="fas fa-edit"></i>
+                                <h4>حق تصحیح</h4>
+                                <p>اصلاح اطلاعات نادرست یا ناقص</p>
+                            </div>
+                            
+                            <div class="right-card">
+                                <i class="fas fa-trash"></i>
+                                <h4>حق حذف</h4>
+                                <p>درخواست حذف اطلاعات شخصی</p>
+                            </div>
+                            
+                            <div class="right-card">
+                                <i class="fas fa-ban"></i>
+                                <h4>حق محدودیت</h4>
+                                <p>محدود کردن پردازش اطلاعات</p>
+                            </div>
+                            
+                            <div class="right-card">
+                                <i class="fas fa-download"></i>
+                                <h4>حق قابلیت انتقال</h4>
+                                <p>دریافت کپی از اطلاعات شخصی</p>
+                            </div>
+                            
+                            <div class="right-card">
+                                <i class="fas fa-times-circle"></i>
+                                <h4>حق مخالفت</h4>
+                                <p>مخالفت با پردازش اطلاعات</p>
+                            </div>
+                        </div>
+                        
+                        <h3>نحوه اعمال حقوق</h3>
+                        <p>برای اعمال حقوق خود می‌توانید:</p>
+                        <ul>
+                            <li>از طریق حساب کاربری خود اقدام کنید</li>
+                            <li>با تیم پشتیبانی تماس بگیرید</li>
+                            <li>ایمیل به آدرس privacy@dermatest.ir ارسال کنید</li>
+                            <li>فرم درخواست آنلاین را پر کنید</li>
+                        </ul>
+                        
+                        <div class="info-box">
+                            <h4>
+                                <i class="fas fa-clock"></i>
+                                زمان پاسخ
+                            </h4>
+                            <p>
+                                ما متعهد هستیم که ظرف 30 روز به درخواست‌های شما پاسخ دهیم. 
+                                در موارد پیچیده، این مدت ممکن است تا 60 روز تمدید شود.
+                            </p>
+                        </div>
+                        
+                        <h3>محدودیت‌ها</h3>
+                        <p>در برخی موارد ممکن است نتوانیم به درخواست شما پاسخ مثبت دهیم:</p>
+                        <ul>
+                            <li>الزامات قانونی برای نگهداری اطلاعات</li>
+                            <li>حقوق اشخاص ثالث</li>
+                            <li>امنیت و جلوگیری از تقلب</li>
+                            <li>منافع مشروع تجاری</li>
+                        </ul>
+                    </section>
+                    
+                    <!-- Children's Privacy -->
+                    <section id="children" class="privacy-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            حریم خصوصی کودکان
+                        </h2>
+                        
+                        <p>
+                            درماتست به حفاظت از حریم خصوصی کودکان اهمیت ویژه‌ای می‌دهد. 
+                            خدمات ما برای افراد زیر 18 سال طراحی نشده است.
+                        </p>
+                        
+                        <h3>سیاست سنی</h3>
+                        <ul>
+                            <li>حداقل سن استفاده از خدمات: 18 سال</li>
+                            <li>عدم جمع‌آوری آگاهانه اطلاعات کودکان</li>
+                            <li>حذف فوری اطلاعات کودکان در صورت شناسایی</li>
+                            <li>اطلاع‌رسانی به والدین در صورت لزوم</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4>
+                                <i class="fas fa-shield-alt"></i>
+                                حمایت از کودکان
+                            </h4>
+                            <p>
+                                اگر متوجه شدید کودکی اطلاعات شخصی خود را در اختیار ما قرار داده، 
+                                لطفاً فوراً با ما تماس بگیرید تا اطلاعات را حذف کنیم.
+                            </p>
+                        </div>
+                        
+                        <h3>مسئولیت والدین</h3>
+                        <p>والدین و سرپرستان مسئول هستند که:</p>
+                        <ul>
+                            <li>بر فعالیت آنلاین فرزندان خود نظارت کنند</li>
+                            <li>از استفاده کودکان از خدمات ما جلوگیری کنند</li>
+                            <li>در صورت مشاهده استفاده غیرمجاز، با ما تماس بگیرند</li>
+                            <li>آموزش‌های لازم در زمینه امنیت آنلاین ارائه دهند</li>
+                        </ul>
+                        
+                        <h3>اقدامات حفاظتی</h3>
+                        <ul>
+                            <li>بررسی سن در فرآیند ثبت‌نام</li>
+                            <li>فیلترهای خودکار شناسایی کودکان</li>
+                            <li>آموزش کارکنان در زمینه حمایت از کودکان</li>
+                            <li>همکاری با مقامات در صورت لزوم</li>
+                        </ul>
+                    </section>
+                    
+                    <!-- Changes -->
+                    <section id="changes" class="privacy-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            تغییرات در سیاست حریم خصوصی
+                        </h2>
+                        
+                        <p>
+                            ما ممکن است این سیاست حریم خصوصی را برای انطباق با تغییرات قانونی، 
+                            فنی، یا تجاری به‌روزرسانی کنیم.
+                        </p>
+                        
+                        <h3>نحوه اطلاع‌رسانی</h3>
+                        <p>تغییرات مهم از طریق:</p>
+                        <ul>
+                            <li>ایمیل به تمام کاربران ثبت‌نام شده</li>
+                            <li>اعلان در صفحه اصلی وب‌سایت</li>
+                            <li>پیامک به شماره تلفن ثبت شده</li>
+                            <li>اطلاعیه در حساب کاربری</li>
+                        </ul>
+                        
+                        <div class="info-box">
+                            <h4>
+                                <i class="fas fa-calendar-check"></i>
+                                مهلت اطلاع‌رسانی
+                            </h4>
+                            <p>
+                                تغییرات مهم حداقل 30 روز قبل از اجرا اطلاع‌رسانی می‌شوند تا 
+                                شما فرصت کافی برای بررسی و تصمیم‌گیری داشته باشید.
+                            </p>
+                        </div>
+                        
+                        <h3>انواع تغییرات</h3>
+                        <ul>
+                            <li><strong>تغییرات جزئی:</strong> اصلاحات متنی و وضوح بیشتر</li>
+                            <li><strong>تغییرات متوسط:</strong> افزودن خدمات یا ویژگی‌های جدید</li>
+                            <li><strong>تغییرات مهم:</strong> تغییر در نحوه استفاده از اطلاعات</li>
+                        </ul>
+                        
+                        <h3>حق انصراف</h3>
+                        <p>
+                            در صورت عدم موافقت با تغییرات جدید، شما می‌توانید:
+                        </p>
+                        <ul>
+                            <li>حساب کاربری خود را غیرفعال کنید</li>
+                            <li>درخواست حذف اطلاعات دهید</li>
+                            <li>از خدمات جدید استفاده نکنید</li>
+                            <li>با تیم پشتیبانی در مورد نگرانی‌هایتان صحبت کنید</li>
+                        </ul>
+                        
+                        <h3>تاریخچه تغییرات</h3>
+                        <p>
+                            تاریخچه کامل تغییرات این سیاست در بخش "تاریخچه نسخه‌ها" 
+                            در انتهای این صفحه قابل مشاهده است.
+                        </p>
+                    </section>
+                    
+                    <!-- Contact -->
+                    <section id="contact" class="privacy-section">
+                        <h2 class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            تماس با ما
+                        </h2>
+                        
+                        <p>
+                            اگر سوال، نگرانی، یا درخواستی در مورد حریم خصوصی دارید، 
+                            خوشحال می‌شویم که با شما صحبت کنیم.
+                        </p>
+                        
+                        <h3>راه‌های تماس</h3>
+                        <ul>
+                            <li><strong>ایمیل:</strong> privacy@dermatest.ir</li>
+                            <li><strong>تلفن:</strong> [شماره تلفن شرکت]</li>
+                            <li><strong>آدرس:</strong> [آدرس شرکت]</li>
+                            <li><strong>ساعات کاری:</strong> شنبه تا پنج‌شنبه، 9 تا 18</li>
+                        </ul>
+                        
+                        <h3>مسئول حفاظت از اطلاعات</h3>
+                        <p>
+                            برای موضوعات تخصصی حریم خصوصی، می‌توانید مستقیماً با 
+                            مسئول حفاظت از اطلاعات ما تماس بگیرید:
+                        </p>
+                        <ul>
+                            <li><strong>نام:</strong> [نام مسئول حفاظت از داده‌ها]</li>
+                            <li><strong>ایمیل:</strong> dpo@dermatest.ir</li>
+                            <li><strong>تلفن مستقیم:</strong> [شماره تلفن مستقیم]</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4>
+                                <i class="fas fa-reply"></i>
+                                تعهد پاسخگویی
+                            </h4>
+                            <p>
+                                ما متعهد هستیم که ظرف 48 ساعت به ایمیل‌های شما پاسخ دهیم 
+                                و حداکثر ظرف 30 روز موضوع را بررسی و حل کنیم.
+                            </p>
+                        </div>
+                        
+                        <h3>شکایات</h3>
+                        <p>
+                            اگر معتقدید حقوق حریم خصوصی شما نقض شده، می‌توانید:
+                        </p>
+                        <ul>
+                            <li>ابتدا با ما تماس بگیرید</li>
+                            <li>به مراجع نظارتی شکایت کنید</li>
+                            <li>از مشاوره حقوقی استفاده کنید</li>
+                            <li>به مراجع قضایی مراجعه کنید</li>
+                        </ul>
+                    </section>
+                    
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        <h3>سوال یا نگرانی دارید؟</h3>
+                        <p>
+                            تیم حریم خصوصی ما آماده پاسخگویی به سوالات شما است
+                        </p>
+                        <a href="mailto:privacy@dermatest.ir" class="contact-btn">
+                            <i class="fas fa-envelope"></i>
+                            ایمیل به تیم حریم خصوصی
+                        </a>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </div>
+                    <p>پلتفرم علمی مراقبت از پوست</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="shop.html">فروشگاه</a></li>
+                        <li><a href="blog.html">بلاگ</a></li>
+                        <li><a href="about.html">درباره‌ما</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="#">کوییز تعیین نوع پوست</a></li>
+                        <li><a href="#">مشاوره آنلاین</a></li>
+                        <li><a href="#">پیشنهاد محصول</a></li>
+                        <li><a href="dashboard.html">حساب کاربری</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>پشتیبانی</h4>
+                    <ul>
+                        <li><a href="contact.html">تماس با ما</a></li>
+                        <li><a href="#">سوالات متداول</a></li>
+                        <li><a href="#">راهنمای خرید</a></li>
+                        <li><a href="#">ضمانت بازگشت</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="terms.html">قوانین و مقررات</a>
+                    <a href="privacy.html">حریم خصوصی</a>
+                    <a href="#">شرایط استفاده</a>
+                </div>
+                <p>&copy; 1402 درماتست. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="icon-replacer.js"></script>
+<script src="script.js"></script>
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.privacy-section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

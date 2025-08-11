@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تماس با ما - درماتست</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.06.54C6.88 17.44 8.8 12.85 17 11v2.5L21 10l-4-3.5V8zm-5 4c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm2.83-2c-.91.86-2.13 1.36-3.51 1.4-1.38-.04-2.6-.54-3.51-1.4C8.32 9.52 9.54 9.02 10.92 9s2.6.52 4.09 1c-.5.46-1.16.85-2.08.95z"/>
+                        </svg>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html#quiz" class="quiz-scroll-btn">کوییز پوست</a>
+                    <a href="index.html">خانه</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <style>
+        .contact-hero {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .contact-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .contact-content {
+            padding: 80px 0;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        
+        .contact-form-section {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: var(--neomorphic-shadow);
+        }
+        
+        .form-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .submit-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(219, 39, 119, 0.4);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--neomorphic-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .info-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .info-details {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .info-details a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .info-details a:hover {
+            text-decoration: underline;
+        }
+        
+        .faq-section {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            padding: 80px 0;
+            margin: 80px 0;
+        }
+        
+        .faq-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .faq-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 60px;
+            font-size: 1.2rem;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--neomorphic-shadow);
+        }
+        
+        .faq-question {
+            padding: 25px 30px;
+            background: white;
+            border: none;
+            width: 100%;
+            text-align: right;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: rgba(219, 39, 119, 0.05);
+        }
+        
+        .faq-question.active {
+            background: rgba(219, 39, 119, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .faq-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 0 30px 25px;
+            max-height: 200px;
+        }
+        
+        .faq-answer p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .support-channels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .support-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--neomorphic-shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .support-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .support-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .support-desc {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .support-btn {
+            background: rgba(219, 39, 119, 0.1);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .support-btn:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .map-section {
+            background: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .map-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .map-subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .map-container {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+            box-shadow: var(--neomorphic-shadow);
+        }
+        
+        @media (max-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-content {
+                padding: 60px 0;
+            }
+            
+            .contact-form-section {
+                padding: 30px 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .faq-section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+<style>/* hide-fa */ .fa,.fas,.far,.fab,[class^='fa-'],[class*=' fa-']{display:none!important}</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html">خانه</a>
+                    <a href="#" class="skin-quiz-btn">کوییز پوست</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html" class="active">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>تماس با ما</h1>
+            <p>ما همیشه آماده پاسخگویی به سوالات و راهنمایی شما هستیم</p>
+        </div>
+    </section>
+    
+    <!-- Contact Content -->
+    <div class="contact-content">
+        <div class="container">
+            <!-- Contact Form & Info -->
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-section">
+                    <h2 class="form-title">پیام خود را ارسال کنید</h2>
+                    <p class="form-subtitle">
+                        سوال، پیشنهاد یا انتقاد خود را با ما در میان بگذارید. ما در کمترین زمان ممکن پاسخ شما را خواهیم داد.
+                    </p>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">نام و نام خانوادگی *</label>
+                                <input type="text" class="form-input" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">شماره تماس *</label>
+                                <input type="tel" class="form-input" name="phone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">ایمیل *</label>
+                            <input type="email" class="form-input" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">موضوع پیام</label>
+                            <select class="form-select" name="subject">
+                                <option value="">انتخاب کنید</option>
+                                <option value="product">سوال درباره محصولات</option>
+                                <option value="order">پیگیری سفارش</option>
+                                <option value="consultation">درخواست مشاوره</option>
+                                <option value="complaint">شکایت</option>
+                                <option value="suggestion">پیشنهاد</option>
+                                <option value="other">سایر موارد</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">متن پیام *</label>
+                            <textarea class="form-textarea" name="message" placeholder="پیام خود را اینجا بنویسید..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            ارسال پیام
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="info-title">تماس تلفنی</h3>
+                        <div class="info-details">
+                            <p><a href="tel:+98">[شماره تلفن شرکت]</a></p>
+                            <p>شنبه تا پنج‌شنبه: 9 صبح تا 6 عصر</p>
+                            <p>جمعه: 10 صبح تا 2 ظهر</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="info-title">ایمیل</h3>
+                        <div class="info-details">
+                            <p><a href="mailto:info@dermatest.ir">info@dermatest.ir</a></p>
+                            <p><a href="mailto:support@dermatest.ir">support@dermatest.ir</a></p>
+                            <p>پاسخ در کمتر از 24 ساعت</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="info-title">آدرس دفتر مرکزی</h3>
+                        <div class="info-details">
+                            <p>[آدرس شرکت]</p>
+                            <p>[جزئیات آدرس]</p>
+                <p>کد پستی: [کد پستی]</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="info-title">ساعات کاری</h3>
+                        <div class="info-details">
+                            <p>شنبه تا چهارشنبه: 9:00 - 18:00</p>
+                            <p>پنج‌شنبه: 9:00 - 17:00</p>
+                            <p>جمعه: 10:00 - 14:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Support Channels -->
+            <div class="support-channels">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="support-title">واتساپ</h3>
+                    <p class="support-desc">
+                        برای دریافت مشاوره سریع و پاسخ فوری به سوالاتتان
+                    </p>
+                    <a href="#" class="support-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        شروع گفتگو
+                    </a>
+                </div>
+                
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3 class="support-title">تلگرام</h3>
+                    <p class="support-desc">
+                        عضویت در کانال ما برای دریافت آخرین اخبار و تخفیف‌ها
+                    </p>
+                    <a href="https://t.me/dermatest_ir" class="support-btn">
+                        <i class="fab fa-telegram"></i>
+                        عضویت در کانال
+                    </a>
+                </div>
+                
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3 class="support-title">اینستاگرام</h3>
+                    <p class="support-desc">
+                        دنبال کردن صفحه ما برای نکات زیبایی و معرفی محصولات
+                    </p>
+                    <a href="https://instagram.com/dermatest.ir" class="support-btn">
+                        <i class="fab fa-instagram"></i>
+                        دنبال کردن
+                    </a>
+                </div>
+                
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="support-title">پشتیبانی آنلاین</h3>
+                    <p class="support-desc">
+                        چت آنلاین با کارشناسان ما برای راهنمایی تخصصی
+                    </p>
+                    <a href="#" class="support-btn" id="onlineSupport">
+                        <i class="fas fa-comments"></i>
+                        شروع چت
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="faq-title">سوالات متداول</h2>
+            <p class="faq-subtitle">
+                پاسخ سوالات رایج مشتریان را در اینجا مشاهده کنید
+            </p>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        چگونه نوع پوست خود را تشخیص دهم؟
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            بهترین راه استفاده از کوییز علمی درماتست است. این کوییز با 12 سوال ساده، نوع پوست شما را با دقت بالا تشخیص می‌دهد و محصولات مناسب را پیشنهاد می‌کند.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        آیا محصولات شما اصل هستند؟
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            بله، تمام محصولات ما از نمایندگی‌های رسمی و منابع معتبر تهیه می‌شوند. ما اصالت تمام محصولات را تضمین می‌کنیم و در صورت عدم اصالت، کل مبلغ را بازگردانی می‌کنیم.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        چقدر طول می‌کشد تا سفارش من ارسال شود؟
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            سفارشات در شهرهای اصلی ظرف 24 ساعت و در سایر شهرها ظرف 2-3 روز کاری ارسال می‌شوند. ارسال رایگان برای خریدهای بالای 500 هزار تومان.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        آیا امکان مرجوع کردن محصول وجود دارد؟
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            بله، شما می‌توانید تا 7 روز پس از دریافت محصول، در صورت عدم رضایت و سالم بودن بسته‌بندی، محصول را مرجوع کنید.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        آیا مشاوره رایگان ارائه می‌دهید؟
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            بله، تیم متخصص ما آماده ارائه مشاوره رایگان در زمینه انتخاب محصولات مناسب و روتین مراقبت از پوست است. می‌توانید از طریق تلفن، واتساپ یا چت آنلاین با ما تماس بگیرید.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        روش‌های پرداخت چیست؟
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            شما می‌توانید از طریق درگاه‌های بانکی، کارت‌های عضو شتاب، پرداخت اینترنتی و یا پرداخت در محل (برای شهرهای تحت پوشش) سفارش خود را پرداخت کنید.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="map-title">موقعیت دفتر مرکزی</h2>
+            <p class="map-subtitle">
+                برای بازدید حضوری از دفتر مرکزی ما، از نقشه زیر استفاده کنید
+            </p>
+            <div class="map-container">
+                <i class="fas fa-map-marked-alt"></i>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </div>
+                    <p>پلتفرم علمی مراقبت از پوست</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="shop.html">فروشگاه</a></li>
+                        <li><a href="blog.html">بلاگ</a></li>
+                        <li><a href="about.html">درباره‌ما</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="#">کوییز تعیین نوع پوست</a></li>
+                        <li><a href="#">مشاوره آنلاین</a></li>
+                        <li><a href="#">پیشنهاد محصول</a></li>
+                        <li><a href="dashboard.html">حساب کاربری</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>پشتیبانی</h4>
+                    <ul>
+                        <li><a href="contact.html">تماس با ما</a></li>
+                        <li><a href="#">سوالات متداول</a></li>
+                        <li><a href="#">راهنمای خرید</a></li>
+                        <li><a href="#">ضمانت بازگشت</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="terms.html">قوانین و مقررات</a>
+                    <a href="privacy.html">حریم خصوصی</a>
+                    <a href="#">شرایط استفاده</a>
+                </div>
+                <p>&copy; 1402 درماتست. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="icon-replacer.js"></script>
+<script src="script.js"></script>
+    <script>
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const isActive = this.classList.contains('active');
+                
+                // Close all other FAQ items
+                document.querySelectorAll('.faq-question').forEach(q => {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    this.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Validate required fields
+            if (!data.name || !data.phone || !data.email || !data.message) {
+                showNotification('لطفاً تمام فیلدهای ضروری را پر کنید', 'error');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ارسال...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                showNotification('پیام شما با موفقیت ارسال شد. به زودی با شما تماس خواهیم گرفت.', 'success');
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+        
+        // Online support chat
+        document.getElementById('onlineSupport').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification('چت آنلاین به زودی راه‌اندازی خواهد شد', 'info');
+        });
+    </script>
+</body>
+</html>

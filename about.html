@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درباره‌ما - درماتست</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html#quiz" class="quiz-scroll-btn">کوییز پوست</a>
+                    <a href="index.html">خانه</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <style>
+        .about-hero {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .about-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .about-hero p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .about-content {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .about-section {
+            margin-bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 60px;
+            max-width: 1000px;
+            width: 100%;
+        }
+        
+        .story-content h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .story-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .story-image {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border-radius: 25px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-color);
+            box-shadow: var(--neomorphic-shadow);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            width: 100%;
+        }
+        
+        .value-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: var(--neomorphic-shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .value-card h4 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .value-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            padding: 80px 0;
+            margin: 80px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: var(--neomorphic-shadow);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            width: 100%;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--neomorphic-shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-image {
+            height: 250px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-color);
+        }
+        
+        .team-info {
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+        
+        .team-role {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .team-bio {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(219, 39, 119, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+            max-width: 1000px;
+            width: 100%;
+        }
+        
+        .mission-card,
+        .vision-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: var(--neomorphic-shadow);
+            text-align: center;
+        }
+        
+        .mission-card {
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .vision-card {
+            border-top: 5px solid var(--secondary-color);
+        }
+        
+        .mission-card h3,
+        .vision-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .mission-card h3 {
+            color: var(--primary-color);
+        }
+        
+        .vision-card h3 {
+            color: var(--secondary-color);
+        }
+        
+        .mission-card p,
+        .vision-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .cta-section {
+            background: var(--gradient);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-top: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            padding: 15px 35px;
+            border: 2px solid white;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cta-btn.primary {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .cta-btn.secondary {
+            background: transparent;
+            color: white;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-btn.primary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .cta-btn.secondary:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 1024px) {
+            .story-grid,
+            .mission-vision {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .about-hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                padding: 60px 0;
+            }
+            
+            .about-section {
+                margin-bottom: 60px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stats-section {
+                padding: 60px 0;
+                margin: 60px 0;
+            }
+            
+            .cta-section {
+                padding: 60px 0;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-content {
+                padding: 0 15px;
+            }
+            
+            .section-header,
+            .story-grid,
+            .values-grid,
+            .stats-grid,
+            .team-grid,
+            .mission-vision {
+                max-width: 100%;
+                padding: 0 15px;
+            }
+        }
+    </style>
+<style>/* hide-fa */ .fa,.fas,.far,.fab,[class^='fa-'],[class*=' fa-']{display:none!important}</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html">خانه</a>
+                    <a href="#" class="skin-quiz-btn">کوییز پوست</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html" class="active">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1>درباره درماتست</h1>
+                <p>ما در درماتست با ترکیب علم و زیبایی، بهترین راه‌حل‌های مراقبت از پوست را برای شما فراهم می‌کنیم</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Content -->
+    <div class="about-content">
+        <div class="container">
+            <!-- Our Story -->
+            <section class="about-section">
+                <div class="section-header">
+                    <h2 class="section-title">داستان ما</h2>
+                    <p class="section-subtitle">
+                        درماتست از ایده‌ای ساده شروع شد: ایجاد پلتفرمی که علم مراقبت از پوست را برای همه قابل دسترس کند
+                    </p>
+                </div>
+                
+                <div class="story-grid">
+                    <div class="story-content">
+                        <h3>آغاز سفر</h3>
+                        <p>
+                            در سال 1400، تیمی از متخصصان پوست و فناوری تصمیم گرفتند تا مشکل اصلی بازار زیبایی ایران را حل کنند. عدم دسترسی به اطلاعات علمی و محصولات اصل، چالش بزرگی برای مصرف‌کنندگان بود.
+                        </p>
+                        <p>
+                            ما دریافتیم که بسیاری از افراد نمی‌دانند نوع پوست خود را تشخیص دهند و محصولات مناسب را انتخاب کنند. این نیاز ما را به ایجاد یک پلتفرم جامع و علمی ترغیب کرد که راه‌حل‌های شخصی‌سازی شده ارائه دهد.
+                        </p>
+                    </div>
+                    <div class="story-image">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                </div>
+                
+                <div class="story-grid">
+                    <div class="story-image">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="story-content">
+                        <h3>رویکرد علمی</h3>
+                        <p>
+                            تمام محصولات و توصیه‌های ما بر اساس آخرین تحقیقات علمی و استانداردهای بین‌المللی انتخاب می‌شوند. کوییز تعیین نوع پوست ما توسط متخصصان پوست طراحی شده و بر اساس معیارهای علمی دقیق عمل می‌کند.
+                        </p>
+                        <p>
+                            ما با برترین برندهای جهانی همکاری نزدیک داریم تا اطمینان حاصل کنیم که تمام محصولات ارائه شده اصل، با کیفیت و مطابق با استانداردهای بین‌المللی هستند.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Our Values -->
+            <section class="about-section">
+                <div class="section-header">
+                    <h2 class="section-title">ارزش‌های ما</h2>
+                    <p class="section-subtitle">
+                        اصولی که ما را در مسیر خدمت‌رسانی به مشتریان راهنمایی می‌کند
+                    </p>
+                </div>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h4>علمی بودن</h4>
+                        <p>
+                            تمام توصیه‌ها و محصولات ما بر اساس آخرین تحقیقات علمی و استانداردهای بین‌المللی انتخاب می‌شوند تا بهترین نتایج را برای پوست شما فراهم کنیم.
+                        </p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>کیفیت تضمینی</h4>
+                        <p>
+                            ما فقط با برندهای معتبر و تأیید شده همکاری می‌کنیم و اصالت تمام محصولات را تضمین می‌کنیم تا از کیفیت خرید شما اطمینان حاصل کنید.
+                        </p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>مشاوره تخصصی</h4>
+                        <p>
+                            تیم متخصص ما همیشه آماده ارائه مشاوره و راهنمایی شخصی‌سازی شده برای نیازهای پوستی شما است تا بهترین انتخاب‌ها را داشته باشید.
+                        </p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>مشتری محوری</h4>
+                        <p>
+                            رضایت و سلامت پوست شما اولویت اصلی ما است و تمام تلاش‌مان برای ارائه بهترین خدمات و تجربه خرید به شما متمرکز است.
+                        </p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>طبیعی و سالم</h4>
+                        <p>
+                            ما محصولاتی را ترجیح می‌دهیم که حاوی مواد طبیعی و سالم باشند و کمترین آسیب را به پوست برسانند تا سلامت بلندمدت پوست شما تضمین شود.
+                        </p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>آموزش و آگاهی</h4>
+                        <p>
+                            ما معتقدیم که آگاهی کلید مراقبت صحیح از پوست است و همیشه سعی در آموزش و اطلاع‌رسانی به مشتریان داریم تا بتوانند تصمیمات آگاهانه‌ای بگیرند.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">درماتست در اعداد</h2>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">50,000+</span>
+                        <span class="stat-label">مشتری راضی</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1,200+</span>
+                        <span class="stat-label">محصول اصل</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">برند معتبر</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">رضایت مشتریان</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="container">
+            <!-- Our Team -->
+            <section class="about-section">
+                <div class="section-header">
+                    <h2 class="section-title">تیم ما</h2>
+                    <p class="section-subtitle">
+                        متخصصانی که با تجربه و دانش خود، بهترین خدمات را به شما ارائه می‌دهند
+                    </p>
+                </div>
+                
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">متخصص پوست</h3>
+                            <p class="team-role">متخصص پوست و مو</p>
+                            <p class="team-bio">
+                                با بیش از 15 سال تجربه در زمینه پوست و مو، مشاور علمی اصلی درماتست و طراح کوییز تعیین نوع پوست است که با دانش تخصصی خود راهنمای علمی تیم محسوب می‌شود.
+                            </p>
+                            <div class="team-social">
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-image">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">مدیر فروش</h3>
+                            <p class="team-role">مدیر عامل و بنیانگذار</p>
+                            <p class="team-bio">
+                                کارآفرین فناوری با تجربه گسترده در حوزه سلامت و زیبایی است. بنیانگذار درماتست و پیشگام در دیجیتالی کردن صنعت زیبایی ایران که با رویکرد نوآورانه خود این پلتفرم را ایجاد کرده است.
+                            </p>
+                            <div class="team-social">
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-image">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">متخصص تغذیه</h3>
+                            <p class="team-role">مدیر محتوا و آموزش</p>
+                            <p class="team-bio">
+                                کارشناس ارشد شیمی زیست و نویسنده مقالات علمی درماتست است. مسئول تولید محتوای آموزشی و علمی پلتفرم که با دانش تخصصی خود اطلاعات علمی را به زبان ساده منتقل می‌کند.
+                            </p>
+                            <div class="team-social">
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Mission & Vision -->
+            <section class="about-section">
+                <div class="mission-vision">
+                    <div class="mission-card">
+                        <h3>ماموریت ما</h3>
+                        <p>
+                            ماموریت ما ایجاد دسترسی آسان و علمی به بهترین محصولات مراقبت از پوست است. ما می‌خواهیم هر فردی بتواند با شناخت صحیح نوع پوست خود، بهترین انتخاب‌ها را برای سلامت و زیبایی پوستش داشته باشد و از تجربه خرید مطمئن و آگاهانه‌ای برخوردار شود.
+                        </p>
+                    </div>
+                    
+                    <div class="vision-card">
+                        <h3>چشم‌انداز ما</h3>
+                        <p>
+                            چشم‌انداز ما تبدیل شدن به پیشرو و مرجع اصلی مراقبت علمی از پوست در ایران و منطقه است. ما می‌خواهیم پلتفرمی باشیم که هر فرد با اعتماد کامل برای نیازهای پوستی خود به آن مراجعه کند و بهترین راه‌حل‌های شخصی‌سازی شده را دریافت کند.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>آماده شروع سفر زیبایی هستید؟</h2>
+                <p>
+                    با کوییز علمی ما نوع پوست خود را تشخیص دهید و محصولات مناسب را کشف کنید
+                </p>
+                <div class="cta-buttons">
+                    <a href="#" class="cta-btn primary skin-quiz-btn">
+                        <i class="fas fa-play"></i>
+                        شروع کوییز پوست
+                    </a>
+                    <a href="shop.html" class="cta-btn secondary">
+                        <i class="fas fa-shopping-bag"></i>
+                        مشاهده محصولات
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </div>
+                    <p>پلتفرم علمی مراقبت از پوست</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="shop.html">فروشگاه</a></li>
+                        <li><a href="blog.html">بلاگ</a></li>
+                        <li><a href="about.html">درباره‌ما</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="#">کوییز تعیین نوع پوست</a></li>
+                        <li><a href="#">مشاوره آنلاین</a></li>
+                        <li><a href="#">پیشنهاد محصول</a></li>
+                        <li><a href="dashboard.html">حساب کاربری</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>پشتیبانی</h4>
+                    <ul>
+                        <li><a href="contact.html">تماس با ما</a></li>
+                        <li><a href="#">سوالات متداول</a></li>
+                        <li><a href="#">راهنمای خرید</a></li>
+                        <li><a href="#">ضمانت بازگشت</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">قوانین و مقررات</a>
+                    <a href="#">حریم خصوصی</a>
+                    <a href="#">شرایط استفاده</a>
+                </div>
+                <p>&copy; 1402 درماتست. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script src="media-widget.js"></script>
+</body>
+</html>

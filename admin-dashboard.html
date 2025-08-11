@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت فروشگاه - درماتست</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="media-widget.css"><style>
+        .admin-dashboard {
+            background: var(--background-color);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .admin-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+        
+        .admin-sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--neomorphic-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .admin-logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .admin-logo h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        
+        .admin-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .admin-nav li {
+            margin-bottom: 8px;
+        }
+        
+        .admin-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: var(--gradient);
+            color: white;
+            transform: translateX(-5px);
+        }
+        
+        .admin-nav i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .admin-main {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--neomorphic-shadow);
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .admin-header h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin: 0;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-admin {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: var(--text-color);
+            border: 2px solid #e9ecef;
+        }
+        
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: rotate(45deg);
+        }
+        
+        .stat-card.sales {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .stat-card.products {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .stat-card.orders {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .stat-card.customers {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .data-table th {
+            background: var(--gradient);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .image-upload {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .image-upload:hover {
+            border-color: var(--primary-color);
+            background: #f8f9fa;
+        }
+        
+        .image-upload i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .admin-sidebar {
+                position: static;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="admin-dashboard">
+        <div class="admin-container">
+            <!-- Sidebar -->
+            <div class="admin-sidebar">
+                <div class="admin-logo">
+                    <h2>پنل مدیریت</h2>
+                    <p>درماتست</p>
+                </div>
+                
+                <ul class="admin-nav">
+                    <li><a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        داشبورد
+                    </a></li>
+                    <li><a href="#products" class="nav-link" data-section="products">
+                        <i class="fas fa-box"></i>
+                        مدیریت محصولات
+                    </a></li>
+                    <li><a href="#orders" class="nav-link" data-section="orders">
+                        <i class="fas fa-shopping-cart"></i>
+                        مدیریت سفارشات
+                    </a></li>
+                    <li><a href="#inventory" class="nav-link" data-section="inventory">
+                        <i class="fas fa-warehouse"></i>
+                        مدیریت موجودی
+                    </a></li>
+                    <li><a href="#customers" class="nav-link" data-section="customers">
+                        <i class="fas fa-users"></i>
+                        مدیریت مشتریان
+                    </a></li>
+                    <li><a href="#analytics" class="nav-link" data-section="analytics">
+                        <i class="fas fa-chart-bar"></i>
+                        آمار و گزارشات
+                    </a></li>
+                    <li><a href="#media" class="nav-link" data-section="media">
+                        <i class="fas fa-photo-video"></i>
+                        مدیریت رسانه
+                    </a></li>
+                    <li><a href="#settings" class="nav-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        تنظیمات
+                    </a></li>
+                </ul>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="admin-main">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="content-section active">
+                    <div class="admin-header">
+                        <h1>داشبورد مدیریت</h1>
+                        <div class="admin-actions">
+                            <button class="btn-admin btn-primary">
+                                <i class="fas fa-plus"></i>
+                                محصول جدید
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card sales">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">فروش امروز (تومان)</div>
+                        </div>
+                        <div class="stat-card products">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">تعداد محصولات</div>
+                        </div>
+                        <div class="stat-card orders">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">سفارشات جدید</div>
+                        </div>
+                        <div class="stat-card customers">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">مشتریان فعال</div>
+                        </div>
+                    </div>
+                    
+                    <h3>آخرین سفارشات</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>شماره سفارش</th>
+                                <th>مشتری</th>
+                                <th>محصولات</th>
+                                <th>مبلغ</th>
+                                <th>وضعیت</th>
+                                <th>تاریخ</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سفارشات از JavaScript لود می‌شوند -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Products Section -->
+                <div id="products" class="content-section">
+                    <div class="admin-header">
+                        <h1>مدیریت محصولات</h1>
+                        <div class="admin-actions">
+                            <div class="search-box" style="margin-left: 15px;">
+                                <input type="text" id="product-search" placeholder="جستجو در محصولات..." style="padding: 10px; border: 1px solid #ddd; border-radius: 8px; width: 200px;">
+                            </div>
+                            <button class="btn-admin btn-primary" data-action="add-product">
+                                <i class="fas fa-plus"></i>
+                                افزودن محصول
+                            </button>
+                            <button class="btn-admin btn-secondary" data-action="export-products">
+                                <i class="fas fa-download"></i>
+                                خروجی Excel
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="add-product-form" style="display: none; margin-bottom: 30px; padding: 25px; background: #f8f9fa; border-radius: 15px;">
+                        <h3>افزودن محصول جدید</h3>
+                        <form class="form-grid">
+                            <div class="form-group">
+                                <label>نام محصول</label>
+                                <input type="text" id="product-name" name="name" placeholder="نام محصول را وارد کنید">
+                            </div>
+                            <div class="form-group">
+                                <label>برند</label>
+                                <input type="text" id="product-brand" name="brand" placeholder="نام برند را وارد کنید">
+                            </div>
+                            <div class="form-group">
+                                <label>دسته‌بندی</label>
+                                <select id="product-category" name="category">
+                                    <option>پاک‌کننده</option>
+                                    <option>مرطوب‌کننده</option>
+                                    <option>ضدآفتاب</option>
+                                    <option>سرم</option>
+                                    <option>تونر</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>نوع پوست</label>
+                                <select id="product-skin-type" name="skinType">
+                                    <option>همه انواع پوست</option>
+                                    <option>پوست خشک</option>
+                                    <option>پوست چرب</option>
+                                    <option>پوست مختلط</option>
+                                    <option>پوست حساس</option>
+                                    <option>پوست نرمال</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>قیمت (تومان)</label>
+                                <input type="number" id="product-price" name="price" placeholder="قیمت محصول">
+                            </div>
+                            <div class="form-group">
+                                <label>قیمت اصلی (اختیاری)</label>
+                                <input type="number" id="product-original-price" name="originalPrice" placeholder="قیمت قبل از تخفیف">
+                            </div>
+                            <div class="form-group">
+                                <label>موجودی</label>
+                                <input type="number" id="product-stock" name="stock" placeholder="تعداد موجودی">
+                            </div>
+                            <div class="form-group">
+                                <label>امتیاز (از 5)</label>
+                                <input type="number" id="product-rating" name="rating" min="0" max="5" step="0.1" placeholder="امتیاز محصول">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label>توضیحات محصول</label>
+                                <textarea id="product-description" name="description" rows="4" placeholder="توضیحات کامل محصول را وارد کنید"></textarea>
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label>تصویر محصول</label>
+                                <div class="image-upload">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>تصویر محصول را اینجا بکشید یا کلیک کنید</p>
+                                    <input type="file" accept="image/*" style="display: none;">
+                                </div>
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <button type="submit" class="btn-admin btn-primary" data-action="save-product">ذخیره محصول</button>
+                                <button type="button" class="btn-admin btn-secondary" data-action="cancel-product">انصراف</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>شناسه</th>
+                                <th>محصول</th>
+                                <th>برند</th>
+                                <th>دسته‌بندی</th>
+                                <th>قیمت</th>
+                                <th>موجودی</th>
+                                <th>امتیاز</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><div style="width: 50px; height: 50px; background: var(--gradient); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">🧴</div></td>
+                                <td>کرم ضدآفتاب SPF 50</td>
+                                <td>ضدآفتاب</td>
+                                <td>۴۸۰,۰۰۰ تومان</td>
+                                <td>۲۵</td>
+                                <td><span class="status-badge status-active">فعال</span></td>
+                                <td>
+                                    <button class="btn-admin btn-secondary">ویرایش</button>
+                                    <button class="btn-admin btn-secondary">حذف</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><div style="width: 50px; height: 50px; background: var(--gradient); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">💧</div></td>
+                                <td>سرم ویتامین C</td>
+                                <td>سرم</td>
+                                <td>۶۲۰,۰۰۰ تومان</td>
+                                <td>۱۲</td>
+                                <td><span class="status-badge status-pending">کم موجود</span></td>
+                                <td>
+                                    <button class="btn-admin btn-secondary">ویرایش</button>
+                                    <button class="btn-admin btn-secondary">حذف</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Orders Section -->
+                <div id="orders" class="content-section">
+                    <div class="admin-header">
+                        <h1>مدیریت سفارشات</h1>
+                        <div class="admin-actions">
+                            <select class="btn-admin btn-secondary">
+                                <option>همه سفارشات</option>
+                                <option>در انتظار</option>
+                                <option>تکمیل شده</option>
+                                <option>لغو شده</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>شماره سفارش</th>
+                                <th>مشتری</th>
+                                <th>محصولات</th>
+                                <th>تاریخ سفارش</th>
+                                <th>مبلغ کل</th>
+                                <th>وضعیت پرداخت</th>
+                                <th>وضعیت ارسال</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سفارشات از JavaScript لود می‌شوند -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Inventory Section -->
+                <div id="inventory" class="content-section">
+                    <div class="admin-header">
+                        <h1>مدیریت موجودی</h1>
+                        <div class="admin-actions">
+                            <button class="btn-admin btn-primary">
+                                <i class="fas fa-plus"></i>
+                                اضافه کردن موجودی
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card products">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">کل محصولات</div>
+                        </div>
+                        <div class="stat-card orders">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">محصولات کم موجود</div>
+                        </div>
+                        <div class="stat-card sales">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">محصولات ناموجود</div>
+                        </div>
+                    </div>
+                    
+                    <h3>محصولات کم موجود</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>محصول</th>
+                                <th>موجودی فعلی</th>
+                                <th>حداقل موجودی</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- محصولات کم موجود از JavaScript لود می‌شوند -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Customers Section -->
+                <div id="customers" class="content-section">
+                    <div class="admin-header">
+                        <h1>مدیریت مشتریان</h1>
+                        <div class="admin-actions">
+                            <button class="btn-admin btn-primary" data-action="add-customer">
+                                <i class="fas fa-plus"></i>
+                                مشتری جدید
+                            </button>
+                            <button class="btn-admin btn-secondary" data-action="export-customers">
+                                <i class="fas fa-download"></i>
+                                خروجی Excel
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card customers">
+                            <div class="stat-number" id="total-customers">0</div>
+                            <div class="stat-label">کل مشتریان</div>
+                        </div>
+                        <div class="stat-card orders">
+                            <div class="stat-number" id="active-customers">0</div>
+                            <div class="stat-label">مشتریان فعال</div>
+                        </div>
+                        <div class="stat-card sales">
+                            <div class="stat-number" id="transitional-customers">0</div>
+                            <div class="stat-label">مشتریان دوره گرد</div>
+                        </div>
+                        <div class="stat-card products">
+                            <div class="stat-number" id="new-customers">0</div>
+                            <div class="stat-label">مشتریان جدید (این ماه)</div>
+                        </div>
+                        <div class="stat-card customers">
+                            <div class="stat-number" id="vip-customers">0</div>
+                            <div class="stat-label">مشتریان VIP</div>
+                        </div>
+                    </div>
+                    
+                    <div class="search-container">
+                        <input type="text" id="customer-search" placeholder="جستجو در مشتریان..." class="search-input">
+                        <select id="customer-filter" class="filter-select">
+                            <option value="all">همه مشتریان</option>
+                            <option value="active">فعال</option>
+                            <option value="inactive">غیرفعال</option>
+                            <option value="vip">VIP</option>
+                        </select>
+                    </div>
+                    
+                    <table class="data-table" id="customers-table">
+                        <thead>
+                            <tr>
+                                <th>شناسه</th>
+                                <th>نام و نام خانوادگی</th>
+                                <th>ایمیل</th>
+                                <th>تلفن</th>
+                                <th>سطح مشتری</th>
+                                <th>تاریخ عضویت</th>
+                                <th>تعداد سفارشات</th>
+                                <th>مجموع خرید</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- مشتریان از JavaScript لود می‌شوند -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Customer Form Modal -->
+                <div id="add-customer-form" class="form-modal">
+                    <div class="form-container">
+                        <div class="form-header">
+                            <h2 id="customer-form-title">افزودن مشتری جدید</h2>
+                            <button class="close-btn" data-action="cancel-customer">&times;</button>
+                        </div>
+                        <form id="customer-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customer-name">نام و نام خانوادگی *</label>
+                                    <input type="text" id="customer-name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="customer-email">ایمیل *</label>
+                                    <input type="email" id="customer-email" name="email" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customer-phone">شماره تلفن *</label>
+                                    <input type="tel" id="customer-phone" name="phone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="customer-birthdate">تاریخ تولد</label>
+                                    <input type="date" id="customer-birthdate" name="birthdate">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customer-gender">جنسیت</label>
+                                    <select id="customer-gender" name="gender">
+                                        <option value="">انتخاب کنید</option>
+                                        <option value="male">مرد</option>
+                                        <option value="female">زن</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="customer-level">سطح مشتری</label>
+                                    <select id="customer-level" name="level">
+                                        <option value="0">مشتری دوره گرد</option>
+                                        <option value="1">سطح 1 (برنزی)</option>
+                                        <option value="2">سطح 2 (نقره‌ای)</option>
+                                        <option value="3">سطح 3 (طلایی)</option>
+                                        <option value="4">سطح 4 (پلاتینی)</option>
+                                        <option value="5">سطح 5 (الماسی)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customer-skin-type">نوع پوست</label>
+                                    <select id="customer-skin-type" name="skinType">
+                                        <option value="">انتخاب کنید</option>
+                                        <option value="normal">معمولی</option>
+                                        <option value="dry">خشک</option>
+                                        <option value="oily">چرب</option>
+                                        <option value="combination">مختلط</option>
+                                        <option value="sensitive">حساس</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-address">آدرس</label>
+                                <textarea id="customer-address" name="address" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-notes">یادداشت‌ها</label>
+                                <textarea id="customer-notes" name="notes" rows="2"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-admin btn-secondary" data-action="cancel-customer">انصراف</button>
+                                <button type="submit" class="btn-admin btn-primary" id="save-customer-btn" data-action="save-customer">ذخیره مشتری</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Analytics Section -->
+                <div id="analytics" class="content-section">
+                    <div class="admin-header">
+                        <h1>آمار و گزارشات</h1>
+                        <div class="admin-actions">
+                            <select class="btn-admin btn-secondary">
+                                <option>این ماه</option>
+                                <option>ماه گذشته</option>
+                                <option>سه ماه گذشته</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card sales">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">فروش این ماه</div>
+                        </div>
+                        <div class="stat-card orders">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">تعداد سفارشات</div>
+                        </div>
+                        <div class="stat-card customers">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">میانگین سفارش</div>
+                        </div>
+                        <div class="stat-card products">
+                            <div class="stat-number">0%</div>
+                            <div class="stat-label">رشد فروش</div>
+                        </div>
+                    </div>
+                    
+                    <h3>محصولات پرفروش</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>محصول</th>
+                                <th>تعداد فروش</th>
+                                <th>درآمد</th>
+                                <th>سهم از کل فروش</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- محصولات پرفروش از JavaScript لود می‌شوند -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Media Management Section -->
+                <div id="media" class="content-section">
+                    <div class="admin-header">
+                        <h1>مدیریت رسانه</h1>
+                        <div class="admin-actions">
+                            <button class="btn-admin btn-primary" data-action="upload-media">
+                                <i class="fas fa-upload"></i>
+                                آپلود فایل
+                            </button>
+                            <button class="btn-admin btn-secondary" data-action="create-folder">
+                                <i class="fas fa-folder-plus"></i>
+                                پوشه جدید
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="media-toolbar" style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; display: flex; gap: 15px; align-items: center;">
+                        <select id="media-filter" class="btn-admin btn-secondary" style="min-width: 150px;">
+                            <option value="all">همه فایل‌ها</option>
+                            <option value="image">تصاویر</option>
+                            <option value="video">ویدیوها</option>
+                            <option value="audio">صوت</option>
+                            <option value="document">اسناد</option>
+                        </select>
+                        <input type="text" id="media-search" placeholder="جستجو در فایل‌ها..." style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; flex: 1;">
+                        <div class="view-toggle">
+                            <button class="btn-admin btn-secondary" data-view="grid" title="نمایش شبکه‌ای">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="btn-admin btn-secondary" data-view="list" title="نمایش لیستی">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="media-upload-area" style="display: none; margin-bottom: 20px; padding: 30px; border: 2px dashed #ddd; border-radius: 10px; text-align: center; background: #fafafa;">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+                        <p>فایل‌های خود را اینجا بکشید یا کلیک کنید</p>
+                        <input type="file" id="media-file-input" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx" style="display: none;">
+                        <button class="btn-admin btn-primary" onclick="document.getElementById('media-file-input').click()">
+                            انتخاب فایل‌ها
+                        </button>
+                    </div>
+                    
+                    <div class="media-grid" id="media-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+                        <!-- فایل‌های رسانه از JavaScript لود می‌شوند -->
+                    </div>
+                    
+                    <div class="media-list" id="media-list" style="display: none;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>نام فایل</th>
+                                    <th>نوع</th>
+                                    <th>اندازه</th>
+                                    <th>تاریخ آپلود</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="media-list-body">
+                                <!-- فایل‌های رسانه از JavaScript لود می‌شوند -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Settings Section -->
+                <div id="settings" class="content-section">
+                    <div class="admin-header">
+                        <h1>تنظیمات فروشگاه</h1>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>نام فروشگاه</label>
+                            <input type="text" value="درماتست">
+                        </div>
+                        <div class="form-group">
+                            <label>ایمیل فروشگاه</label>
+                            <input type="email" placeholder="ایمیل مشتری را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label>شماره تماس</label>
+                            <input type="tel" value="۰۲۱-۱۲۳۴۵۶۷۸">
+                        </div>
+                        <div class="form-group">
+                            <label>آدرس</label>
+                            <textarea rows="3" placeholder="آدرس مشتری را وارد کنید"></textarea>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <button class="btn-admin btn-primary">ذخیره تنظیمات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="utils.js"></script>
+    <script src="admin-script.js"></script>
+    <script src="media-manager.js"></script>
+    <script src="accessibility.js"></script>
+</body>
+</html>

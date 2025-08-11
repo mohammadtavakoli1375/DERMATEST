@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلاگ زیبایی و علمی - درماتست</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html#quiz" class="quiz-scroll-btn">کوییز پوست</a>
+                    <a href="index.html">خانه</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="compare.html" class="compare-btn">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <style>
+        .blog-hero {
+            background: var(--gradient);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .blog-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .blog-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .blog-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+        
+        .blog-main {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .blog-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gradient);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--neomorphic-shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .blog-image {
+            height: 220px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.05);
+        }
+        
+        .blog-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .blog-date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .blog-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .blog-excerpt {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .read-more {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .read-more:hover {
+            gap: 10px;
+        }
+        
+        .blog-stats {
+            display: flex;
+            gap: 15px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .blog-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .blog-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--neomorphic-shadow);
+        }
+        
+        .widget-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        
+        .category-item:hover {
+            color: var(--primary-color);
+            transform: translateX(-5px);
+        }
+        
+        .category-item:last-child {
+            border-bottom: none;
+        }
+        
+        .category-name {
+            font-weight: 500;
+        }
+        
+        .category-count {
+            background: rgba(219, 39, 119, 0.1);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .popular-post {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .popular-post:hover {
+            transform: translateX(-5px);
+        }
+        
+        .popular-post:last-child {
+            border-bottom: none;
+        }
+        
+        .popular-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            flex-shrink: 0;
+        }
+        
+        .popular-content {
+            flex: 1;
+        }
+        
+        .popular-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .popular-date {
+            font-size: 0.8rem;
+            color: #999;
+        }
+        
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            background: rgba(219, 39, 119, 0.1);
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .newsletter {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            text-align: center;
+        }
+        
+        .newsletter-title {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .newsletter-desc {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .newsletter-input {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+        
+        .page-btn {
+            padding: 12px 18px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 1024px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .blog-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .blog-container {
+                padding: 40px 15px;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .blog-filters {
+                justify-content: center;
+            }
+            
+            .filter-btn {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+<style>/* hide-fa */ .fa,.fas,.far,.fab,[class^='fa-'],[class*=' fa-']{display:none!important}</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-leaf"></i>
+                        <span>درماتست</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html">خانه</a>
+                    <a href="#" class="skin-quiz-btn">کوییز پوست</a>
+                    <a href="shop.html">فروشگاه</a>
+                    <a href="blog.html" class="active">بلاگ</a>
+                    <a href="about.html">درباره‌ما</a>
+                    <a href="contact.html">تماس</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجو محصولات...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <a href="#" class="wishlist-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count">0</span>
+                    </a>
+                    <div class="user-menu">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown">
+                            <a href="login.html">ورود</a>
+                            <a href="login.html">ثبت‌نام</a>
+                            <a href="dashboard.html">حساب کاربری</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Blog Hero -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1>بلاگ زیبایی و علمی</h1>
+            <p>آخرین مقالات علمی، راهنماهای مراقبت از پوست و نکات تخصصی زیبایی</p>
+        </div>
+    </section>
+    
+    <!-- Blog Content -->
+    <div class="blog-container">
+        <!-- Main Content -->
+        <main class="blog-main">
+            <!-- Filters -->
+            <div class="blog-filters">
+                <button class="filter-btn active" data-category="all">همه مقالات</button>
+                <button class="filter-btn" data-category="routine">روتین مراقبت</button>
+                <button class="filter-btn" data-category="ingredients">ترکیبات فعال</button>
+                <button class="filter-btn" data-category="brands">معرفی برندها</button>
+                <button class="filter-btn" data-category="tips">نکات و ترفندها</button>
+                <button class="filter-btn" data-category="science">علمی</button>
+            </div>
+            
+            <!-- Blog Grid -->
+            <div class="blog-grid" id="blogGrid">
+                <!-- Blog posts will be populated by JavaScript -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+        </main>
+        
+        <!-- Sidebar -->
+        <aside class="blog-sidebar">
+            <!-- Search Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">
+                    <i class="fas fa-search"></i>
+                    جستجو در بلاگ
+                </h3>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="جستجو مقالات...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Categories Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">
+                    <i class="fas fa-folder"></i>
+                    دسته‌بندی مقالات
+                </h3>
+                <ul class="category-list">
+                    <li class="category-item">
+                        <span class="category-name">روتین مراقبت</span>
+                        <span class="category-count">12</span>
+                    </li>
+                    <li class="category-item">
+                        <span class="category-name">ترکیبات فعال</span>
+                        <span class="category-count">8</span>
+                    </li>
+                    <li class="category-item">
+                        <span class="category-name">معرفی برندها</span>
+                        <span class="category-count">15</span>
+                    </li>
+                    <li class="category-item">
+                        <span class="category-name">نکات و ترفندها</span>
+                        <span class="category-count">20</span>
+                    </li>
+                    <li class="category-item">
+                        <span class="category-name">مقالات علمی</span>
+                        <span class="category-count">6</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Popular Posts Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">
+                    <i class="fas fa-fire"></i>
+                    محبوب‌ترین مقالات
+                </h3>
+                <div class="popular-post">
+                    <div class="popular-image"></div>
+                    <div class="popular-content">
+                        <h4 class="popular-title">راهنمای کامل استفاده از ویتامین C</h4>
+                        <div class="popular-date">15 آبان 1402</div>
+                    </div>
+                </div>
+                <div class="popular-post">
+                    <div class="popular-image"></div>
+                    <div class="popular-content">
+                        <h4 class="popular-title">بهترین روتین شبانه برای پوست چرب</h4>
+                        <div class="popular-date">12 آبان 1402</div>
+                    </div>
+                </div>
+                <div class="popular-post">
+                    <div class="popular-image"></div>
+                    <div class="popular-content">
+                        <h4 class="popular-title">معرفی برند CeraVe و محصولات آن</h4>
+                        <div class="popular-date">10 آبان 1402</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tags Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">
+                    <i class="fas fa-tags"></i>
+                    برچسب‌ها
+                </h3>
+                <div class="tag-cloud">
+                    <a href="#" class="tag">ویتامین C</a>
+                    <a href="#" class="tag">هیالورونیک اسید</a>
+                    <a href="#" class="tag">ضد آفتاب</a>
+                    <a href="#" class="tag">پوست چرب</a>
+                    <a href="#" class="tag">پوست خشک</a>
+                    <a href="#" class="tag">آکنه</a>
+                    <a href="#" class="tag">ضد پیری</a>
+                    <a href="#" class="tag">طبیعی</a>
+                    <a href="#" class="tag">کره‌ای</a>
+                    <a href="#" class="tag">اروپایی</a>
+                </div>
+            </div>
+            
+            <!-- Newsletter Widget -->
+            <div class="sidebar-widget newsletter">
+                <h3 class="newsletter-title">
+                    <i class="fas fa-envelope"></i>
+                    خبرنامه درماتست
+                </h3>
+                <p class="newsletter-desc">
+                    برای دریافت آخرین مقالات و نکات زیبایی عضو خبرنامه ما شوید
+                </p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="ایمیل شما">
+                    <button type="submit" class="newsletter-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        عضویت
+                    </button>
+                </form>
+            </div>
+        </aside>
+    </div>
+    
+    <script src="utils.js"></script>
+    <script src="icon-replacer.js"></script>
+<script src="script.js"></script>
+    <script>
+        // Blog posts data - empty by default
+        const blogPosts = [];
+        
+        let currentCategory = 'all';
+        
+        // Render blog posts
+        function renderBlogPosts(posts = blogPosts) {
+            const container = document.getElementById('blogGrid');
+            container.innerHTML = '';
+            
+            posts.forEach(post => {
+                const blogCard = document.createElement('article');
+                blogCard.className = 'blog-card';
+                const safeHtml = `
+                    <div class="blog-image">
+                        <img src="${post.image}" alt="${sanitizeHTML(post.title)}" loading="lazy">
+                        <div class="blog-category">${sanitizeHTML(post.categoryName)}</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <div class="blog-date">
+                                <i class="fas fa-calendar"></i>
+                                ${sanitizeHTML(post.date)}
+                            </div>
+                            <div class="blog-author">
+                                <i class="fas fa-user"></i>
+                                ${sanitizeHTML(post.author)}
+                            </div>
+                        </div>
+                        <h2 class="blog-title">${sanitizeHTML(post.title)}</h2>
+                        <p class="blog-excerpt">${sanitizeHTML(post.excerpt)}</p>
+                        <div class="blog-footer">
+                            <a href="#" class="read-more">
+                                ادامه مطلب
+                                <i class="fas fa-arrow-left"></i>
+                            </a>
+                            <div class="blog-stats">
+                                <div class="blog-stat">
+                                    <i class="fas fa-eye"></i>
+                                    ${sanitizeHTML(post.views)}
+                                </div>
+                                <div class="blog-stat">
+                                    <i class="fas fa-heart"></i>
+                                    ${sanitizeHTML(post.likes)}
+                                </div>
+                                <div class="blog-stat">
+                                    <i class="fas fa-clock"></i>
+                                    ${sanitizeHTML(post.readTime)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                safeSetInnerHTML(blogCard, safeHtml);
+                container.appendChild(blogCard);
+            });
+        }
+        
+        // Filter posts by category
+        function filterPosts(category) {
+            currentCategory = category;
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === category) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Filter and render posts
+            const filteredPosts = category === 'all' 
+                ? blogPosts 
+                : blogPosts.filter(post => post.category === category);
+            
+            renderBlogPosts(filteredPosts);
+        }
+        
+        // Add event listeners to filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterPosts(this.dataset.category);
+            });
+        });
+        
+        // Search functionality with debounce
+        const blogSearchInput = document.querySelector('.search-input');
+        const debouncedSearch = debounce(function(query) {
+            if (query) {
+                const searchResults = blogPosts.filter(post => 
+                    post.title.toLowerCase().includes(query) ||
+                    post.excerpt.toLowerCase().includes(query) ||
+                    post.categoryName.toLowerCase().includes(query)
+                );
+                renderBlogPosts(searchResults);
+            } else {
+                filterPosts(currentCategory);
+            }
+        }, 300);
+        
+        blogSearchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            debouncedSearch(query);
+        });
+        
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const query = blogSearchInput.value.toLowerCase().trim();
+            debouncedSearch(query);
+        });
+        
+        // Search on Enter key
+        blogSearchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.toLowerCase().trim();
+                debouncedSearch(query);
+            }
+        });
+        
+        // Newsletter subscription
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('.newsletter-input').value;
+            if (email) {
+                showNotification('با موفقیت در خبرنامه عضو شدید', 'success');
+                this.querySelector('.newsletter-input').value = '';
+            }
+        });
+        
+        // Category list click handlers
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const categoryName = this.querySelector('.category-name').textContent;
+                const categoryMap = {
+                    'روتین مراقبت': 'routine',
+                    'ترکیبات فعال': 'ingredients',
+                    'معرفی برندها': 'brands',
+                    'نکات و ترفندها': 'tips',
+                    'مقالات علمی': 'science'
+                };
+                const category = categoryMap[categoryName] || 'all';
+                filterPosts(category);
+            });
+        });
+        
+        // Popular posts click handlers
+        document.querySelectorAll('.popular-post').forEach(post => {
+            post.addEventListener('click', function() {
+                // In a real application, this would navigate to the specific post
+                showNotification('قابلیت مشاهده مقاله به زودی اضافه خواهد شد', 'info');
+            });
+        });
+        
+        // Initialize blog
+        renderBlogPosts();
+    </script>
+    <script src="media-widget.js"></script>
+</body>
+</html>

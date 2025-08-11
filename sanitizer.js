@@ -1,0 +1,1 @@
+(function(){function s(i){try{const d=document.createElement('div');d.textContent=String(i??'');return d.innerHTML}catch(e){return ''}};window.DOMPurify={sanitize:s};})();
